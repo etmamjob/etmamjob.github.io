@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تواصل مع إتمام</title>
+<meta name="description" content="تواصل مع إتمام على واتساب أو الإيميل — سيرة ذاتية، وظائف، أو برامج تدريبية.">
+<meta name="theme-color" content="#20060b">
+<link rel="icon" href="3-favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<!-- ===== Top bar ===== -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar__side">
+      <span>الرياض · جدة · الدمام</span>
+      <span class="topbar__dot" aria-hidden="true"></span>
+      <span class="topbar__hide-sm">الأحد – الخميس، 9:00 صباحاً – 6:00 مساءً</span>
+    </div>
+    <div class="topbar__side">
+      <a href="tel:+966561089688" dir="ltr">+966 56 108 9688</a>
+      <a href="mailto:etmamjob1@gmail.com">etmamjob1@gmail.com</a>
+      <a href="https://wa.me/966561089688" target="_blank" rel="noopener">واتساب</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Header ===== -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="إتمام — الصفحة الرئيسية">
+      <img data-logo="etmam" src="1-etmam-logo.png" alt="شعار إتمام">
+    </a>
+    <nav class="nav__links" aria-label="التنقل الرئيسي">
+      <div class="nav__item"><a class="nav__link" href="jobs.html">الوظائف</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="services.html">الخدمات المهنية
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </a>
+        <div class="dropdown">
+          <a href="services.html#cv">تعديل وصياغة السيرة (ATS)<small>عربي وإنجليزي، صفحة واحدة</small></a>
+          <a href="services.html#linkedin">تطوير ملف لينكد إن<small>عنوان مهني وملف يجذب الـHR</small></a>
+          <a href="services.html#apply">متابعة التقديم على الوظائف<small>نقدّم عنك ونتابع الرد</small></a>
+        </div>
+      </div>
+      <div class="nav__item">
+        <a class="nav__link" href="courses.html">دورات مراس
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </a>
+        <div class="dropdown">
+          <a href="courses.html#masters">ماجستير مهني<small>برامج مهنية معتمدة</small></a>
+          <a href="courses.html#certs">تأهيل لشهادة احترافية<small>PMP · SHRM · SOCPA · RMP</small></a>
+          <a href="courses.html#extra">برامج إضافية<small>مسارات قصيرة ومكثفة</small></a>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="about.html">عن إتمام</a></div>
+      <div class="nav__item"><a class="nav__link" href="contact.html">تواصل معنا</a></div>
+    </nav>
+    <a class="btn btn--primary btn--sm nav__cta" href="contact.html">قدّم سيرتك</a>
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<!-- ===== Mobile drawer ===== -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="القائمة">
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <img src="1-etmam-logo.png" alt="إتمام" style="height:38px">
+      <button class="drawer__close" id="drawerClose" aria-label="إغلاق">×</button>
+    </div>
+    <a class="drawer__link" href="jobs.html">الوظائف</a>
+    <a class="drawer__link" href="services.html">الخدمات المهنية</a>
+    <div class="drawer__sub">
+      <a href="services.html#cv">السيرة الذاتية ATS</a>
+      <a href="services.html#linkedin">لينكد إن</a>
+      <a href="services.html#apply">متابعة التقديم</a>
+    </div>
+    <a class="drawer__link" href="courses.html">دورات مراس</a>
+    <a class="drawer__link" href="about.html">عن إتمام</a>
+    <a class="drawer__link" href="contact.html">تواصل معنا</a>
+    <div class="drawer__foot">
+      <a class="btn btn--primary btn--block" href="https://wa.me/966561089688" target="_blank" rel="noopener">تواصل واتساب</a>
+      <a class="btn btn--outline btn--block" href="tel:+966561089688" dir="ltr">+966 56 108 9688</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="مسار"><a href="index.html">الرئيسية</a><span>/</span><span>تواصل معنا</span></nav>
+    <h1>اشرح لنا وضعك</h1>
+    <p>سيرة تحتاج تعديل، وظيفة تبحث عنها، شاغر في شركتك، أو برنامج تدريبي — اكتب لنا ونرد عليك في أوقات العمل.</p>
+  </div>
+</section>
+
+<section class="sec sec--paper">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="eyebrow">قنوات التواصل</span>
+      <h2 class="h-sec" style="margin-bottom:22px">الأسرع واتساب</h2>
+      <div class="contact-card">
+        <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.2-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+        <div><b>واتساب</b><a href="https://wa.me/966561089688" target="_blank" rel="noopener" dir="ltr">+966 56 108 9688</a></div>
+      </div>
+      <div class="contact-card">
+        <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+        <div><b>هاتف</b><a href="tel:+966561089688" dir="ltr">+966 56 108 9688</a></div>
+      </div>
+      <div class="contact-card">
+        <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <div><b>البريد الإلكتروني</b><a href="mailto:etmamjob1@gmail.com">etmamjob1@gmail.com</a></div>
+      </div>
+      <div class="contact-card">
+        <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div><b>أوقات الرد</b><span class="topbar__hide-sm">الأحد – الخميس، 9:00 صباحاً – 6:00 مساءً</span></div>
+      </div>
+      <div class="contact-card">
+        <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 10h8M8 14h5"/></svg></span>
+        <div><b>تابعنا</b><div class="socials-inline"><a href="https://x.com/etmamjob" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/company/etmam-center-ksa/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/etmamksa" target="_blank" rel="noopener">Instagram</a><a href="https://t.me/etmam_ksa" target="_blank" rel="noopener">Telegram</a></div></div>
+      </div>
+    </div>
+
+    <div class="form-card reveal">
+      <h3 style="font-size:1.15rem">أرسل رسالتك</h3>
+      <p style="font-size:.9rem;color:var(--text-muted);margin-top:6px">نفتح لك واتساب برسالة جاهزة فيها بياناتك — تراجعها وترسلها.</p>
+      <form id="contactForm">
+        <div class="form-grid" style="margin-top:16px">
+          <div class="field"><label for="cName">الاسم</label><input id="cName" name="name" type="text" placeholder="اسمك الكامل" required></div>
+          <div class="field"><label for="cPhone">الجوال / واتساب</label><input id="cPhone" name="phone" type="tel" placeholder="05XXXXXXXX" required></div>
+          <div class="field field--full"><label for="cKind">الموضوع</label>
+            <select id="cKind" name="kind">
+              <option>تعديل سيرة ذاتية (ATS)</option>
+              <option>تطوير ملف لينكد إن</option>
+              <option>التقديم على وظيفة</option>
+              <option>دورة من برامج مراس</option>
+              <option>عندي شاغر في شركتي</option>
+              <option>استفسار آخر</option>
+            </select>
+          </div>
+          <div class="field field--full"><label for="cMsg">تفاصيل</label><textarea id="cMsg" name="message" rows="4" placeholder="اكتب باختصار: تخصصك، والوظيفة أو البرنامج الذي يهمك"></textarea></div>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">أرسل على واتساب</button>
+        <p class="form-note">بياناتك تُستخدم للرد على طلبك فقط. لا رسوم على التقديم على الوظائف.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img data-logo="etmam" src="1-etmam-logo.png" alt="إتمام">
+        <p>إتمام: وظائف حقيقية، وسيرة ذاتية تعبر فلتر ATS، وتدريب معتمد يفتح لك الباب — في مكان واحد.</p>
+        <div class="footer__contact">
+          <a href="tel:+966561089688" dir="ltr">+966 56 108 9688</a>
+          <a href="mailto:etmamjob1@gmail.com">etmamjob1@gmail.com</a>
+          <span class="topbar__hide-sm">الأحد – الخميس، 9:00 صباحاً – 6:00 مساءً</span>
+        </div>
+        <div class="footer__socials">
+          <a href="https://x.com/etmamjob" target="_blank" rel="noopener" aria-label="X">𝕏</a>
+          <a href="https://www.linkedin.com/company/etmam-center-ksa/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+          <a href="https://www.instagram.com/etmamksa" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://t.me/etmam_ksa" target="_blank" rel="noopener" aria-label="Telegram">TG</a>
+        </div>
+      </div>
+      <div>
+        <h4>الوظائف</h4>
+        <div class="footer__links">
+          <a href="jobs.html">كل الوظائف</a>
+          <a href="jobs.html">وظائف الرياض</a>
+          <a href="jobs.html">وظائف جدة</a>
+          <a href="jobs.html">وظائف عن بُعد</a>
+          <a href="contact.html">سجّل كمرشح</a>
+        </div>
+      </div>
+      <div>
+        <h4>مراس</h4>
+        <div class="footer__links">
+          <a href="courses.html">كل البرامج</a>
+          <a href="courses.html#masters">ماجستير مهني</a>
+          <a href="courses.html#certs">تأهيل لشهادة احترافية</a>
+          <a href="courses.html#extra">برامج إضافية</a>
+        </div>
+      </div>
+      <div>
+        <h4>الشركة</h4>
+        <div class="footer__links">
+          <a href="about.html">من نحن</a>
+          <a href="services.html">الخدمات المهنية</a>
+          <a href="services.html#cv">السيرة الذاتية ATS</a>
+          <a href="contact.html">تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> إتمام. جميع الحقوق محفوظة.</span>
+      <nav><a href="contact.html">تواصل</a><a href="about.html">من نحن</a><a href="jobs.html">الوظائف</a></nav>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Welcome modal ===== -->
+<div class="modal" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="modal__panel">
+    <button class="modal__close" data-close-modal aria-label="إغلاق">×</button>
+    <div class="modal__top">
+      <small>إتمام</small>
+      <h3 id="welcomeTitle">حياك الله في إتمام</h3>
+      <p id="welcomeBody">وظائف حقيقية، وسيرة تعدّي ATS، وبرامج مراس المعتمدة — كلها في مكان واحد. قبل ما تبدأ، خذ نصيحة اليوم.</p>
+    </div>
+    <div class="modal__body">
+      <div class="modal__tip" id="welcomeTip"></div>
+      <div class="modal__actions">
+        <a class="btn btn--primary btn--sm" href="jobs.html">تصفح الوظائف</a>
+        <button class="btn btn--outline btn--sm" data-close-modal type="button">تصفح الموقع</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="fab" data-open-modal type="button" aria-label="نصيحة اليوم" title="نصيحة اليوم">💡<span>نصيحة اليوم</span></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/firestore-live.js"></script>
+</body>
+</html>
