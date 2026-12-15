@@ -297,10 +297,11 @@
       var q = "دورة " + c.title + " — مراس للتدريب والتطوير المهني";
       return '<article class="course" data-cat="' + c.category + '">' +
         '<span class="course__cat">' + c.category + "</span>" +
-        "<h4>" + c.title + "</h4>" +
+        '<h4><a href="course.html?id=' + encodeURIComponent(c.id) + '" style="color:inherit">' + c.title + "</a></h4>" +
         (c.desc ? "<p>" + c.desc + "</p>" : "") +
         '<div class="course__foot"><span class="course__dur">' + (c.duration || "") + "</span>" +
-        '<a class="link-arrow" target="_blank" rel="noopener" href="https://wa.me/' + PHONE + "?text=" + encodeURIComponent(q) + '">استفسار <span aria-hidden="true">←</span></a></div>' +
+        '<a class="link-arrow" href="course.html?id=' + encodeURIComponent(c.id) + '">تفاصيل البرنامج <span aria-hidden="true">←</span></a>' +
+        '<a class="link-arrow" target="_blank" rel="noopener" href="https://wa.me/' + PHONE + "?text=" + encodeURIComponent(q) + '">استفسار</a></div>' +
         "</article>";
     }
     function renderCourses() {
