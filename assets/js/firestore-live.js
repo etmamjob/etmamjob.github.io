@@ -70,7 +70,13 @@
       el.textContent = String(jobCount);
     });
     if (window.etmamSetJobs) window.etmamSetJobs(normaliseJobs(cfg.jobs));
-    if (window.etmamSetCourses && cfg.courses) window.etmamSetCourses(normaliseCourses(cfg.courses));
+    var liveCourses = Array.isArray(cfg.courses) ? normaliseCourses(cfg.courses) : [];
+    if (liveCourses.length) {
+      document.querySelectorAll("[data-course-count]").forEach(function (el) {
+        el.textContent = String(liveCourses.length);
+      });
+      if (window.etmamSetCourses) window.etmamSetCourses(liveCourses);
+    }
     var c = cfg.contacts || {};
     if (c.phone) {
       document.querySelectorAll("[data-phone]").forEach(function (el) { el.textContent = "+" + c.phone; el.href = "tel:+" + c.phone; });
