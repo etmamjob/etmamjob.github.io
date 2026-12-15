@@ -308,7 +308,7 @@
       var list = cData.filter(function (c) { return catNow === "الكل" || c.category === catNow; });
       coursesRoot.innerHTML = list.map(cCard).join("");
       var cc = document.getElementById("courseCount");
-      if (cc) cc.textContent = "(" + list.length + " برنامجاً)";
+      if (cc) cc.textContent = String(cData.length);
     }
     tabs.forEach(function (t) {
       t.addEventListener("click", function () {
