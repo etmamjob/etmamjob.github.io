@@ -307,8 +307,9 @@
     function renderCourses() {
       var list = cData.filter(function (c) { return catNow === "الكل" || c.category === catNow; });
       coursesRoot.innerHTML = list.map(cCard).join("");
-      var cc = document.getElementById("courseCount");
-      if (cc) cc.textContent = String(cData.length);
+      document.querySelectorAll("[data-course-count]").forEach(function (el) {
+        el.textContent = String(cData.length);
+      });
     }
     tabs.forEach(function (t) {
       t.addEventListener("click", function () {
