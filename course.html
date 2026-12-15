@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برنامج مراس | إتمام</title>
+<meta name="description" content="تفاصيل برنامج مراس التدريبي والتسجيل فيه عبر إتمام.">
+<meta name="theme-color" content="#0f2a3d">
+<link rel="icon" href="3-favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<!-- ===== Top bar ===== -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar__side">
+      <span>الرياض · جدة · الدمام</span>
+      <span class="topbar__dot" aria-hidden="true"></span>
+      <span class="topbar__hide-sm">الأحد – الخميس، 9:00 صباحاً – 6:00 مساءً</span>
+    </div>
+    <div class="topbar__side">
+      <a href="tel:+966561089688" dir="ltr">+966 56 108 9688</a>
+      <a href="mailto:etmamjob1@gmail.com">etmamjob1@gmail.com</a>
+      <a href="https://wa.me/966561089688" target="_blank" rel="noopener">واتساب</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Header ===== -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="إتمام — الصفحة الرئيسية">
+      <img data-logo="etmam" src="1-etmam-logo.png" alt="شعار إتمام">
+    </a>
+    <nav class="nav__links" aria-label="التنقل الرئيسي">
+      <div class="nav__item"><a class="nav__link" href="jobs.html">الوظائف</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="services.html">الخدمات المهنية
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </a>
+        <div class="dropdown">
+          <a href="services.html#cv">تعديل وصياغة السيرة (ATS)<small>عربي وإنجليزي، صفحة واحدة</small></a>
+          <a href="services.html#linkedin">تطوير ملف لينكد إن<small>عنوان مهني وملف يجذب الـHR</small></a>
+          <a href="services.html#apply">متابعة التقديم على الوظائف<small>نقدّم عنك ونتابع الرد</small></a>
+        </div>
+      </div>
+      <div class="nav__item">
+        <a class="nav__link" href="courses.html">دورات مراس
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </a>
+        <div class="dropdown">
+          <a href="courses.html#masters">ماجستير مهني<small>برامج مهنية معتمدة</small></a>
+          <a href="courses.html#certs">تأهيل لشهادة احترافية<small>PMP · SHRM · SOCPA · RMP</small></a>
+          <a href="courses.html#extra">برامج إضافية<small>مسارات قصيرة ومكثفة</small></a>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="about.html">عن إتمام</a></div>
+      <div class="nav__item"><a class="nav__link" href="contact.html">تواصل معنا</a></div>
+    </nav>
+    <a class="btn btn--primary btn--sm nav__cta" href="contact.html">قدّم سيرتك</a>
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<!-- ===== Mobile drawer ===== -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="القائمة">
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <img src="1-etmam-logo.png" alt="إتمام" style="height:38px">
+      <button class="drawer__close" id="drawerClose" aria-label="إغلاق">×</button>
+    </div>
+    <a class="drawer__link" href="jobs.html">الوظائف</a>
+    <a class="drawer__link" href="services.html">الخدمات المهنية</a>
+    <div class="drawer__sub">
+      <a href="services.html#cv">السيرة الذاتية ATS</a>
+      <a href="services.html#linkedin">لينكد إن</a>
+      <a href="services.html#apply">متابعة التقديم</a>
+    </div>
+    <a class="drawer__link" href="courses.html">دورات مراس</a>
+    <a class="drawer__link" href="about.html">عن إتمام</a>
+    <a class="drawer__link" href="contact.html">تواصل معنا</a>
+    <div class="drawer__foot">
+      <a class="btn btn--primary btn--block" href="https://wa.me/966561089688" target="_blank" rel="noopener">تواصل واتساب</a>
+      <a class="btn btn--outline btn--block" href="tel:+966561089688" dir="ltr">+966 56 108 9688</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="meras-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="مسار"><a href="index.html">الرئيسية</a><span>/</span><a href="courses.html">دورات مراس</a><span>/</span><span id="cdCrumb">البرنامج</span></nav>
+    <div class="meras-hero__grid">
+      <div>
+        <span class="meras__badge" id="cdCat">برنامج مراس</span>
+        <h1 id="cdTitle">جاري التحميل…</h1>
+        <p id="cdDesc">تفاصيل البرنامج وشروط التسجيل.</p>
+        <div class="meras-hero__actions">
+          <a class="btn btn--meras" id="cdWaTop" href="#" target="_blank" rel="noopener">سجّل على واتساب</a>
+          <a class="btn btn--merasGhost" href="courses.html">كل البرامج</a>
+        </div>
+      </div>
+      <div class="meras-hero__logo">
+        <img src="2-meras-logo.png" alt="مراس للتدريب و التطوير المهني">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap job-layout meras">
+  <div class="prose">
+    <h2>عن البرنامج</h2>
+    <p id="cdAbout">جاري تحميل تفاصيل البرنامج…</p>
+    <h2>ما تحصل عليه</h2>
+    <ul>
+      <li>شهادة معتمدة من مراس للتدريب والتطوير المهني بعد إتمام البرنامج.</li>
+      <li>تدريب تطبيقي على أدوات وممارسات المجال، لا مادة نظرية فقط.</li>
+      <li>إمكانية التقسيط عبر تابي وتمارا، وقد يتوفر دعم من صندوق هدف حسب شروط الجهة.</li>
+      <li>متابعة من إتمام من الاستفسار حتى التسجيل وبداية البرنامج.</li>
+    </ul>
+    <h2>طريقة التسجيل</h2>
+    <ul>
+      <li>أرسل على واتساب اسم البرنامج، ونرد عليك بالرسوم والموعد وأقرب مجموعة.</li>
+      <li>أو عبّئ نموذج التسجيل، ونتواصل معك لتأكيد المقعد.</li>
+      <li>بعد التأكيد يصلك رابط الدفع أو التقسيط، ثم بيانات الدخول للمنصة.</li>
+    </ul>
+    <p>المقاعد محدودة في كل مجموعة، والأولوية لمن يؤكد التسجيل أولاً.</p>
+    <div id="cdMissing" style="display:none;margin-top:20px">
+      <p>البرنامج غير موجود أو تغيّر رابطه. <a href="courses.html" style="color:var(--ink-700);font-weight:700;text-decoration:underline">تصفح كل برامج مراس</a>.</p>
+    </div>
+  </div>
+  <aside class="apply-card">
+    <h3>التسجيل في البرنامج</h3>
+    <p>أرسل اسم البرنامج على واتساب، أو عبّئ نموذج التسجيل ونتواصل معك.</p>
+    <a class="btn btn--meras btn--block" id="cdWa" href="#" target="_blank" rel="noopener">سجّل على واتساب</a>
+    <a class="btn btn--outline btn--block" id="cdForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdTQQJZ6uiqj9V20KeA71XHoXvTkTuTzgmET7xVEDgsNp5l_w/viewform" target="_blank" rel="noopener" style="margin-top:10px">نموذج التسجيل</a>
+    <dl id="cdFacts"></dl>
+    <p style="font-size:11.5px;color:var(--text-muted);margin-top:14px">البرامج تُنفَّذ من مراس، وإتمام يستقبل التسجيل والمتابعة. الشهادات والاعتمادات حسب الجهة المانحة.</p>
+  </aside>
+</section>
+
+<script>
+(function(){
+  var PHONE="966561089688";
+  var FORM="https://docs.google.com/forms/d/e/1FAIpQLSdTQQJZ6uiqj9V20KeA71XHoXvTkTuTzgmET7xVEDgsNp5l_w/viewform";
+  var id=new URLSearchParams(location.search).get("id")||"";
+  function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];});}
+  function paint(c){
+    if(!c){document.getElementById("cdTitle").textContent="البرنامج غير موجود";
+      document.getElementById("cdDesc").textContent="الرابط قديم أو البرنامج اتغيّر. تصفح كل برامج مراس.";
+      document.getElementById("cdAbout").textContent="البرنامج غير موجود أو تغيّر رابطه. تصفح كل برامج مراس للوصول للبرنامج الصحيح.";
+      document.getElementById("cdMissing").style.display="block";return;}
+    document.title=c.title+" | مراس — إتمام";
+    document.getElementById("cdCrumb").textContent=c.title;
+    document.getElementById("cdCat").textContent=c.category||"برنامج مراس";
+    document.getElementById("cdTitle").textContent=c.title;
+    document.getElementById("cdDesc").textContent=(c.duration||"برنامج مهني")+" — بشهادة معتمدة من مراس، والتسجيل والمتابعة عبر إتمام.";
+    document.getElementById("cdAbout").textContent=(c.desc||"برنامج تدريبي من مراس للتدريب والتطوير المهني.")+" يُنفَّذ البرنامج من مراس، والتسجيل والمتابعة عبر إتمام.";
+    var msg="السلام عليكم، أرغب في التسجيل في برنامج: "+c.title+" ("+(c.category||"مراس")+").";
+    var wa="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+    document.getElementById("cdWa").href=wa;
+    document.getElementById("cdWaTop").href=wa;
+    document.getElementById("cdForm").href=FORM;
+    document.getElementById("cdFacts").innerHTML="<dt>المسار</dt><dd>"+esc(c.category)+"</dd><dt>المدة</dt><dd>"+esc(c.duration||"برنامج مهني")+"</dd><dt>الجهة المنفذة</dt><dd>مراس للتدريب والتطوير المهني</dd><dt>التسجيل</dt><dd>واتساب أو نموذج التسجيل</dd>";
+  }
+  function find(list){return (list||[]).filter(function(c){return String(c.id)===String(id);})[0];}
+  function init(){
+    if(!id){paint(null);return;}
+    if(window.etmamLive){
+      window.etmamLive.getConfig().then(function(cfg){
+        paint(find(window.etmamLive.normaliseCourses(cfg.courses)));
+      }).catch(function(){paint(null);});
+    } else { paint(null); }
+  }
+  if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init);}else{init();}
+})();
+</script>
+</main>
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img data-logo="etmam" src="1-etmam-logo.png" alt="إتمام">
+        <p>إتمام: وظائف حقيقية، وسيرة ذاتية تعبر فلتر ATS، وتدريب معتمد يفتح لك الباب — في مكان واحد.</p>
+        <div class="footer__contact">
+          <a href="tel:+966561089688" dir="ltr">+966 56 108 9688</a>
+          <a href="mailto:etmamjob1@gmail.com">etmamjob1@gmail.com</a>
+          <span class="topbar__hide-sm">الأحد – الخميس، 9:00 صباحاً – 6:00 مساءً</span>
+        </div>
+        <div class="footer__socials">
+          <a href="https://x.com/etmamjob" target="_blank" rel="noopener" aria-label="X">𝕏</a>
+          <a href="https://www.linkedin.com/company/etmam-center-ksa/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+          <a href="https://www.instagram.com/etmamksa" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://t.me/etmam_ksa" target="_blank" rel="noopener" aria-label="Telegram">TG</a>
+        </div>
+      </div>
+      <div>
+        <h4>الوظائف</h4>
+        <div class="footer__links">
+          <a href="jobs.html">كل الوظائف</a>
+          <a href="jobs.html">وظائف الرياض</a>
+          <a href="jobs.html">وظائف جدة</a>
+          <a href="jobs.html">وظائف عن بُعد</a>
+          <a href="contact.html">سجّل كمرشح</a>
+        </div>
+      </div>
+      <div>
+        <h4>مراس</h4>
+        <div class="footer__links">
+          <a href="courses.html">كل البرامج</a>
+          <a href="courses.html#masters">ماجستير مهني</a>
+          <a href="courses.html#certs">تأهيل لشهادة احترافية</a>
+          <a href="courses.html#extra">برامج إضافية</a>
+        </div>
+      </div>
+      <div>
+        <h4>الشركة</h4>
+        <div class="footer__links">
+          <a href="about.html">من نحن</a>
+          <a href="services.html">الخدمات المهنية</a>
+          <a href="services.html#cv">السيرة الذاتية ATS</a>
+          <a href="contact.html">تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> إتمام. جميع الحقوق محفوظة.</span>
+      <nav><a href="contact.html">تواصل</a><a href="about.html">من نحن</a><a href="jobs.html">الوظائف</a></nav>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Welcome modal ===== -->
+<div class="modal" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="modal__panel">
+    <button class="modal__close" data-close-modal aria-label="إغلاق">×</button>
+    <div class="modal__top">
+      <small>إتمام</small>
+      <h3 id="welcomeTitle">حياك الله في إتمام</h3>
+      <p id="welcomeBody">وظائف حقيقية، وسيرة تعدّي ATS، وبرامج مراس المعتمدة — كلها في مكان واحد. قبل ما تبدأ، خذ نصيحة اليوم.</p>
+    </div>
+    <div class="modal__body">
+      <div class="modal__tip" id="welcomeTip"></div>
+      <div class="modal__actions">
+        <a class="btn btn--primary btn--sm" href="jobs.html">تصفح الوظائف</a>
+        <button class="btn btn--outline btn--sm" data-close-modal type="button">تصفح الموقع</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="fab" data-open-modal type="button" aria-label="نصيحة اليوم" title="نصيحة اليوم">💡<span>نصيحة اليوم</span></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/firestore-live.js"></script>
+</body>
+</html>
