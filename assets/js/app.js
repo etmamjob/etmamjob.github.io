@@ -226,10 +226,8 @@
   /* ---------- jobs filter ---------- */
   var jobsRoot = $("#jobsList");
   if (jobsRoot) {
-    var dataEl = $("#jobsData");
     var jobs = [];
-    try { jobs = JSON.parse(dataEl.textContent); } catch (e) { jobs = []; }
-    var search = $("#jobSearch"), citySel = $("#jobCity"), typeSel = $("#jobType"), countEl = $("#jobCount"), emptyEl = $("#jobsEmpty");
+    var search = $("#jobSearch"), citySel = $("#jobCity"), typeSel = $("#jobType"), countEl = $("#jobCount"), emptyEl = $("#jobsEmpty"), emptyTitle = $("#jobsEmptyTitle"), emptyText = $("#jobsEmptyText");
 
     function cityOf(j) { return j.location || ""; }
     function fillSelects() {
@@ -271,6 +269,8 @@
       jobsRoot.innerHTML = list.map(card).join("");
       if (countEl) countEl.textContent = list.length + " وظيفة";
       if (emptyEl) emptyEl.style.display = list.length ? "none" : "block";
+      if (emptyTitle) emptyTitle.textContent = jobs.length ? "ما فيه وظيفة مطابقة للفلتر" : "لا توجد وظائف منشورة حالياً";
+      if (emptyText) emptyText.textContent = jobs.length ? "جرّب بحثاً أوسع أو امسح الفلاتر." : "ستظهر الوظائف الجديدة هنا عند نشرها. سجّل كمرشح إذا رغبت أن نعود إليك عند توفر فرصة مناسبة.";
     }
     fillSelects(); render();
     [search, citySel, typeSel].forEach(function (el) {
@@ -278,7 +278,7 @@
       el.addEventListener(el === search ? "input" : "change", render);
     });
     window.etmamSetJobs = function (list) {
-      if (!Array.isArray(list) || !list.length) return;
+      if (!Array.isArray(list)) return;
       jobs = list;
       if (citySel) citySel.length = 1;
       if (typeSel) typeSel.length = 1;
