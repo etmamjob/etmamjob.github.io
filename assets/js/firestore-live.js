@@ -65,7 +65,11 @@
 
   function apply(cfg) {
     if (!cfg) return;
-    if (window.etmamSetJobs && cfg.jobs) window.etmamSetJobs(normaliseJobs(cfg.jobs));
+    var jobCount = Array.isArray(cfg.jobs) ? cfg.jobs.length : 0;
+    document.querySelectorAll("[data-job-count]").forEach(function (el) {
+      el.textContent = String(jobCount);
+    });
+    if (window.etmamSetJobs) window.etmamSetJobs(normaliseJobs(cfg.jobs));
     if (window.etmamSetCourses && cfg.courses) window.etmamSetCourses(normaliseCourses(cfg.courses));
     var c = cfg.contacts || {};
     if (c.phone) {
