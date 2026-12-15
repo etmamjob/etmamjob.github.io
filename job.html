@@ -130,6 +130,7 @@
     if(!job){document.getElementById("jdTitle").textContent="الوظيفة غير موجودة";
       document.getElementById("jdList").innerHTML="";document.getElementById("jdMissing").style.display="block";return;}
     document.title=job.title+" | إتمام";
+    document.getElementById("jdMissing").style.display="none";
     document.getElementById("jdCrumb").textContent=job.title;
     document.getElementById("jdTitle").textContent=job.title;
     document.getElementById("jdMeta").innerHTML="<span>🏢 "+esc(job.company)+"</span><span>📍 "+esc(job.location)+"</span><span>🕒 "+esc(job.type)+"</span>";
@@ -144,13 +145,15 @@
   function init(){
   var dataEl=document.getElementById("jobsData");
   var local=[];try{local=JSON.parse(dataEl.textContent);}catch(e){}
-  paint(find(local));
+  var j0=find(local);
+  if(j0) paint(j0);
+  function miss(){ if(!j0) paint(null); }
   if(window.etmamLive){
     window.etmamLive.getConfig().then(function(cfg){
       var live=window.etmamLive.normaliseJobs(cfg.jobs);
-      var j=find(live); if(j) paint(j);
-    }).catch(function(){});
-  }
+      var j=find(live); if(j) paint(j); else miss();
+    }).catch(miss);
+  } else { miss(); }
   }
   if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init);}else{init();}
 })();
