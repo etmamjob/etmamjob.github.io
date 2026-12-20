@@ -1,0 +1,47 @@
+{
+  "id": "PUT-WORKABLE-JOB-ID-HERE",
+  "title": "اسم الوظيفة — Title",
+  "company": "اسم الشركة (Company)",
+  "city": "المدينة",
+  "workType": "دوام حضوري / عن بُعد / هجين",
+  "officialUrl": "https://apply.workable.com/.../j/XXXX/",
+  "subject": "اسم الوظيفة — الشركة (المدينة)",
+  "fields": [
+    {
+      "group": "أسئلة التقديم",
+      "groupNote": "مطلوبة في بوابة الشركة",
+      "type": "select",
+      "name": "اسم الحقل كما سيظهر في الإيميل",
+      "label": "نص السؤال كما هو في البوابة",
+      "required": true,
+      "wide": true,
+      "options": ["لا", "نعم"]
+    },
+    {
+      "group": "أسئلة التقديم",
+      "type": "text",
+      "name": "اسم حقل نصي",
+      "label": "سؤال نصي",
+      "required": false,
+      "placeholder": "مثال",
+      "hint": "توضيح صغير تحت الحقل"
+    },
+    {
+      "group": "أسئلة التقديم",
+      "type": "textarea",
+      "name": "اسم حقل طويل",
+      "label": "سؤال يحتاج إجابة مطولة",
+      "rows": 3,
+      "wide": true
+    },
+    {
+      "group": "أسئلة التقديم",
+      "type": "file",
+      "name": "مرفق إضافي",
+      "label": "ملف مطلوب لهذه الوظيفة",
+      "accept": ".pdf,.jpg,.png",
+      "multiple": false,
+      "hint": "PDF أو صورة"
+    }
+  ]
+}
