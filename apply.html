@@ -367,6 +367,8 @@
   /* ============ إعدادات عامة ============ */
   var DEFAULT_JOB = "706B49EA29";         /* الوظيفة الافتراضية لو الرابط من غير ?job= */
   var MAX_TOTAL = 9.5 * 1024 * 1024;      /* حد FormSubmit 10MB لكل إرسال */
+  /* رابط Google Apps Script Web App (ينتهي بـ /exec). لو فاضي، الإرسال يروح FormSubmit. */
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbxsRx41kERVzP4wHo3F8TIl5xresn3ddcqgy0yk3WE7OQAlzW9RCqiRXAZ6nkGCbqhLUA/exec";
 
   var form = document.getElementById("applyForm");
   var btn = document.getElementById("submitBtn");
@@ -578,10 +580,79 @@
     var label = job && job.subject ? job.subject : (job && job.title ? job.title : "وظيفة");
     fSubject.value = "تقديم وظيفة — " + (who || "متقدم") + " — " + label;
 
+    if (ENDPOINT) {
+      e.preventDefault();
+      btn.textContent = "جارٍ الإرسال…";
+      btn.style.opacity = ".75";
+      btn.style.pointerEvents = "none";
+      collectPayload()
+        .then(function (payload) {
+          return fetch(ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res || res.ok !== true) throw new Error("endpoint_failed");
+          window.location.href = "apply.html?sent=1";
+        })
+        .catch(function () {
+          /* لو السكربت وقع، نرجع للإرسال العادي على FormSubmit */
+          form.submit();
+        });
+      return;
+    }
+
     btn.textContent = "جارٍ الإرسال…";
     btn.style.opacity = ".75";
     btn.style.pointerEvents = "none";
   });
+
+  /* ---------- تجهيز البيانات للسكربت ---------- */
+  function readFileB64(file) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () {
+        var s = String(r.result || "");
+        var i = s.indexOf(",");
+        resolve({
+          name: file.name,
+          type: file.type || "application/octet-stream",
+          data: i >= 0 ? s.slice(i + 1) : s
+        });
+      };
+      r.onerror = function () { reject(new Error("read_failed")); };
+      r.readAsDataURL(file);
+    });
+  }
+
+  function collectPayload() {
+    var fields = {};
+    form.querySelectorAll("input,select,textarea").forEach(function (el) {
+      if (!el.name || el.name.charAt(0) === "_") return;
+      if (el.type === "file" || el.type === "submit" || el.type === "button") return;
+      if ((el.type === "checkbox" || el.type === "radio") && !el.checked) return;
+      fields[el.name] = el.value;
+    });
+
+    var files = [];
+    var chain = Promise.resolve();
+    form.querySelectorAll('input[type=file]').forEach(function (inp) {
+      for (var i = 0; i < inp.files.length; i++) {
+        (function (file) {
+          chain = chain
+            .then(function () { return readFileB64(file); })
+            .then(function (o) { files.push(o); });
+        })(inp.files[i]);
+      }
+    });
+
+    return chain.then(function () {
+      return { job: fJob.value, subject: fSubject.value, fields: fields, files: files };
+    });
+  }
 })();
 </script>
 </body>
