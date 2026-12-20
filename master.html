@@ -222,7 +222,7 @@
   var refName = "";
   try {
     var qp = new URLSearchParams(window.location.search);
-    personName = String(qp.get("name") || qp.get("n") || "").trim().slice(0, 80);
+    personName = String(qp.get("name") || qp.get("n") || "").trim().slice(0, 80).replace(/[-_+]+/g, " ").replace(/\s+/g, " ");
     refName = String(qp.get("ref") || "").trim().slice(0, 80);
   } catch (e) {}
 
