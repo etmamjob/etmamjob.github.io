@@ -193,9 +193,7 @@
     {group: "بياناتك", type: "tel", name: "رقم الجوال (الواتساب)", label: "رقم الجوال (الواتساب)", required: true, placeholder: "+966 5X XXX XXXX", dir: "ltr", autocomplete: "tel", hint: "نفس الرقم المسجّل في واتساب — عليه يصلك رد المستشار."},
     {group: "بياناتك", type: "email", name: "البريد الالكتروني", label: "البريد الالكتروني", required: true, placeholder: "name@example.com", dir: "ltr", autocomplete: "email"},
     {group: "بياناتك", type: "text", name: "البلد و المدينة", label: "البلد و المدينة", required: true, placeholder: "الرياض، السعودية"},
-    {group: "بياناتك", type: "text", name: "اين تعمل؟ اسم الشركه", label: "اين تعمل؟ اسم الشركه", required: false, placeholder: "اسم الشركة أو «لا أعمل حالياً»"},
     {group: "بياناتك", type: "text", name: "كود الخصم (ان وجد)", label: "كود الخصم (ان وجد)", required: false, placeholder: "اختياري"},
-    {group: "كيف عرفت عنا", type: "select", name: "كيف عرفت عنا", label: "كيف عرفت عنا", required: false, options: ["تويتر", "انستقرام", "تيك توك", "لينكدإن", "توصية من صديق", "إعلان"]},
     {group: "البرنامج", type: "select", name: "برامج الماجستير المهنية المعتمدة", label: "برامج الماجستير المهنية المعتمدة", required: true, options: MASTERS.map(function (x) { return x[1]; }), preset: 0},
     {group: "البرنامج", type: "select", name: "تأهيل لشهادات إحترافية", label: "تأهيل لشهادات إحترافية", required: true, options: CERTS.map(function (x) { return x[1]; })}
   ];
@@ -218,6 +216,16 @@
     }
   } catch (e) {}
   againLink.href = "master.html" + (linkProgram ? "?program=" + encodeURIComponent(linkProgram) : "");
+
+  /* اسم الشخص من الرابط: master.html?name=... — يتعبّأ تلقائيًا ويظل قابلًا للتعديل */
+  var personName = "";
+  var refName = "";
+  try {
+    var qp = new URLSearchParams(window.location.search);
+    personName = String(qp.get("name") || qp.get("n") || "").trim().slice(0, 80);
+    refName = String(qp.get("ref") || "").trim().slice(0, 80);
+  } catch (e) {}
+
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -290,10 +298,19 @@
       if ((e.type === "checkbox" || e.type === "radio") && !e.checked) return;
       fields[e.name] = e.value;
     });
-    return { kind: "master", job: fProgram.value, subject: fSubject.value, fields: fields, files: [], page: location.href };
+    return { kind: "master", job: fProgram.value, subject: fSubject.value, ref: refName, fields: fields, files: [], page: location.href };
   }
 
   renderFields();
+
+  if (personName) {
+    var latinOnly = /^[ -~]+$/.test(personName);
+    var nameField = form.elements[latinOnly ? "الإسم باللغة الإنجليزية" : "الاسم باللغة العربية"];
+    if (nameField) {
+      nameField.value = personName;
+      nameField.setAttribute("data-prefilled", "1");
+    }
+  }
 
   form.addEventListener("submit", function (e) {
     var nameEl = form.elements["الاسم باللغة العربية"];
@@ -301,7 +318,7 @@
     var who = (nameEl && nameEl.value || "").trim();
     var prog = (progEl && progEl.value || "").trim();
     fProgram.value = prog;
-    fSubject.value = "تسجيل برنامج — " + (who || "متقدم") + " — " + prog;
+    fSubject.value = "تسجيل برنامج — " + (who || "متقدم") + " — " + prog + (refName ? " — إحالة: " + refName : "");
 
     if (ENDPOINT) {
       e.preventDefault();
