@@ -1,0 +1,46 @@
+{
+  "id": "8607739",
+  "title": "محلل بيانات — Data Analyst",
+  "company": "ARK47 Studio — شركة أبكس للعمليات (Apex Operations)",
+  "city": "الرياض",
+  "workType": "دوام كامل · في الموقع",
+  "officialUrl": "https://careers.apexops.sa/ar/jobs/8607739-",
+  "subject": "محلل بيانات — ARK47 Studio (الرياض)",
+  "fields": [
+    {
+      "group": "أسئلة التقديم",
+      "groupNote": "من متطلبات الإعلان",
+      "type": "select",
+      "name": "خبرة سنتين أو أكثر في تحليل البيانات",
+      "label": "هل لديك خبرة سنتين أو أكثر في تحليل البيانات؟",
+      "required": true,
+      "options": ["نعم", "لا"]
+    },
+    {
+      "group": "أسئلة التقديم",
+      "type": "select",
+      "name": "إجادة SQL وأداة لوحات متابعة",
+      "label": "هل تجيد SQL وأداة لوحات متابعة واحدة على الأقل (Looker Studio / Metabase / Power BI)؟",
+      "required": true,
+      "wide": true,
+      "options": ["نعم", "لا", "بعض الخبرة"]
+    },
+    {
+      "group": "أسئلة التقديم",
+      "type": "select",
+      "name": "الإقامة في الرياض أو الاستعداد للانتقال",
+      "label": "هل أنت مقيم في الرياض أو مستعد للانتقال إليها؟",
+      "required": true,
+      "options": ["مقيم في الرياض", "مستعد للانتقال", "لا"]
+    },
+    {
+      "group": "أسئلة التقديم",
+      "type": "textarea",
+      "name": "أدوات التحليل المستخدمة",
+      "label": "اذكر أدوات التحليل ولوحات المتابعة التي استخدمتها فعليًا",
+      "rows": 2,
+      "wide": true,
+      "placeholder": "مثال: SQL، Looker Studio، Metabase — ومدة الاستخدام"
+    }
+  ]
+}
