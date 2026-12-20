@@ -99,15 +99,16 @@
   .progcard.is-loading b,.progcard.is-loading .meta{opacity:.45}
   .lockhint{font-size:11px;color:var(--ok-600);margin-top:5px;font-weight:700}
   .pill{display:inline-flex;align-items:center;gap:6px;background:var(--brand-50);color:var(--brand-700);border:1px solid var(--brand-200);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;margin:0 0 4px}
-  .progcard__main{display:flex;align-items:flex-start;gap:12px;min-width:0}
-  .provlogo{height:42px;width:auto;flex:0 0 auto;border-radius:8px;background:#fff;padding:3px;border:1px solid var(--line-soft)}
-  .is-sent .progcard{display:none}
   @media(max-width:700px){.progcard{margin-top:-64px;padding:16px}}
+</style>
+<style>
+  .mh-banner{margin-top:-72px;position:relative;z-index:3;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-lift);overflow:hidden;line-height:0}
+  .mh-banner img{width:100%;height:auto;display:block}
+  @media(max-width:700px){.mh-banner{margin-top:-64px}}
 </style>
 </head>
 <body>
 
-<!-- ===== Hero ===== -->
 <header class="ap-hero">
   <div class="ap-wrap">
     <div class="ap-top">
@@ -122,22 +123,10 @@
 <main class="ap-body">
   <div class="ap-wrap">
 
-    <!-- ===== بطاقة البرنامج ===== -->
-    <section class="progcard is-loading" id="progCard" aria-label="بيانات البرنامج">
-      <div class="progcard__row">
-        <div class="progcard__main">
-          <img class="provlogo" src="2-meras-logo.png" alt="مراس للتدريب والتطوير المهني">
-          <div>
-            <b id="progTitle">جارٍ تحميل بيانات البرنامج…</b>
-            <span class="meta" id="progMeta">&nbsp;</span>
-          </div>
-        </div>
-        <span class="tag">مِراس بلس</span>
-      </div>
-      <a class="official" id="progLink" href="#" hidden>صفحة البرنامج على موقع إتمام</a>
+    <section class="mh-banner" aria-label="مراس بلس">
+      <img src="master-banner.png" alt="مراس للتدريب والتطوير المهني — لست وحدك في رحلتك نحو التفوق المهني">
     </section>
 
-    <!-- ===== رسالة النجاح ===== -->
     <section class="done" id="doneBox" aria-live="polite">
       <div class="tick" aria-hidden="true">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
@@ -150,16 +139,6 @@
       </div>
     </section>
 
-    <!-- ===== خطأ تحميل البرنامج ===== -->
-    <section class="ap-error" id="errorBox">
-      <b>تعذّر تحميل بيانات البرنامج</b>
-      <p>الرابط ناقص أو غير صحيح. تواصل معنا على واتساب ونرسل لك الرابط الصحيح للبرنامج.</p>
-      <div class="acts" style="margin-top:14px">
-        <a class="btn btn--primary" href="https://wa.me/966561089688" target="_blank" rel="noopener">تواصل على واتساب</a>
-      </div>
-    </section>
-
-    <!-- ===== الاستمارة ===== -->
     <section class="ap-card ap-form-card">
       <form id="applyForm"
             action="https://formsubmit.co/338d8c2ac14cacc873c12091785bbd30"
@@ -175,7 +154,7 @@
 
         <div id="progFields"></div>
 
-        <button class="btn btn--primary ap-submit" type="submit" id="submitBtn" disabled>
+        <button class="btn btn--primary ap-submit" type="submit" id="submitBtn">
           أرسل بيانات التسجيل
         </button>
         <p class="ap-fine">
@@ -203,7 +182,6 @@
 (function () {
   "use strict";
 
-  var DEFAULT_PROGRAM = "201";
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbxsRx41kERVzP4wHo3F8TIl5xresn3ddcqgy0yk3WE7OQAlzW9RCqiRXAZ6nkGCbqhLUA/exec";
   var MASTERS = [["201", "إدارة الأعمال المتقدمة – MBA"], ["202", "إدارة الموارد البشرية"], ["203", "الحوكمة وإدارة المخاطر والامتثال GRC"], ["204", "إدارة المشاريع"], ["205", "الصحة النفسية"], ["206", "التخطيط الاستراتيجي وإدارة الجودة"], ["207", "العلاقات العامة والتسويق"], ["208", "إدارة التقنية والتحول الرقمي"], ["209", "التسويق والمبيعات"], ["210", "السلامة والصحة المهنية"], ["211", "المحاسبة والإدارة المالية"], ["212", "علم النفس التربوي"]];
   var CERTS = [["213", "البرنامج المتكامل فى إدارة المشاريع"], ["214", "البرنامج المتكامل فى إدارة الموارد البشرية"], ["215", "برنامج إدارة التقنية والتحول الرقمي"], ["216", "برنامج التأهيل لامتحان زمالة الهيئة السعودية للمراجعين والمحاسبين (SOCPA Fellowship)"], ["217", "برنامج التخطيط الاستراتيجي وإدارة الجودة"], ["218", "برنامج التسويق والمبيعات"], ["219", "برنامج السلامة والصحة المهنية"], ["220", "برنامج المحاسبة والإدارة المالية"], ["221", "برنامج محترف إدارة المخاطر RMP"], ["222", "برنامج محترف إدارة المكاتب التكاملة P3O®"], ["223", "برنامج مساعد محترف إدارة مشاريع – تأهيل كامل لشهادة CAPM"]];
@@ -218,40 +196,28 @@
     {group: "بياناتك", type: "text", name: "اين تعمل؟ اسم الشركه", label: "اين تعمل؟ اسم الشركه", required: false, placeholder: "اسم الشركة أو «لا أعمل حالياً»"},
     {group: "بياناتك", type: "text", name: "كود الخصم (ان وجد)", label: "كود الخصم (ان وجد)", required: false, placeholder: "اختياري"},
     {group: "كيف عرفت عنا", type: "select", name: "كيف عرفت عنا", label: "كيف عرفت عنا", required: false, options: ["تويتر", "انستقرام", "تيك توك", "لينكدإن", "توصية من صديق", "إعلان"]},
-    {group: "البرنامج", type: "select", name: "برامج الماجستير المهنية المعتمدة", label: "برامج الماجستير المهنية المعتمدة", required: true, options: MASTERS.map(function (x) { return x[1]; })},
+    {group: "البرنامج", type: "select", name: "برامج الماجستير المهنية المعتمدة", label: "برامج الماجستير المهنية المعتمدة", required: true, options: MASTERS.map(function (x) { return x[1]; }), preset: 0},
     {group: "البرنامج", type: "select", name: "تأهيل لشهادات إحترافية", label: "تأهيل لشهادات إحترافية", required: true, options: CERTS.map(function (x) { return x[1]; })}
   ];
 
   var form = document.getElementById("applyForm");
   var btn = document.getElementById("submitBtn");
-  var progCard = document.getElementById("progCard");
-  var progTitle = document.getElementById("progTitle");
-  var progMeta = document.getElementById("progMeta");
-  var progLink = document.getElementById("progLink");
   var progFields = document.getElementById("progFields");
   var fSubject = document.getElementById("fSubject");
   var fProgram = document.getElementById("fProgram");
   var againLink = document.getElementById("againLink");
-  var cfg = null;
 
-  function programIdFromUrl() {
-    try {
-      var p = new URLSearchParams(window.location.search);
-      var raw = p.get("program") || p.get("id") || DEFAULT_PROGRAM;
-      return String(raw).replace(/[^A-Za-z0-9._-]/g, "").slice(0, 60);
-    } catch (e) { return DEFAULT_PROGRAM; }
-  }
-  var PROGRAM_ID = programIdFromUrl();
-  againLink.href = "master.html?program=" + encodeURIComponent(PROGRAM_ID);
-
+  var linkProgram = "";
   try {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get("sent") === "1") {
+    var p = new URLSearchParams(window.location.search);
+    linkProgram = String(p.get("program") || p.get("id") || "").replace(/[^A-Za-z0-9._-]/g, "").slice(0, 20);
+    if (p.get("sent") === "1") {
       document.body.classList.add("is-sent");
       window.scrollTo(0, 0);
       if (window.history && history.replaceState) history.replaceState(null, "", window.location.pathname);
     }
   } catch (e) {}
+  againLink.href = "master.html" + (linkProgram ? "?program=" + encodeURIComponent(linkProgram) : "");
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -264,21 +230,21 @@
     var wrap = el("div", "field" + (f.wide ? " full" : ""));
     var label = el("label", null, f.label || f.name || "");
     label.setAttribute("for", id);
-    if (f.required) {
-      var s = el("span", "req", " *");
-      label.appendChild(s);
-    }
+    if (f.required) label.appendChild(el("span", "req", " *"));
     wrap.appendChild(label);
 
     var input;
     if (f.type === "select") {
       input = document.createElement("select");
-      input.appendChild(new Option("اختر", "", true, false));
-      input.options[0].disabled = true;
-      for (var i = 0; i < (f.options || []).length; i++) input.appendChild(new Option(f.options[i], f.options[i]));
-    } else if (f.type === "textarea") {
-      input = document.createElement("textarea");
-      input.rows = f.rows || 3;
+      if (f.preset == null) {
+        input.appendChild(new Option("اختر", "", true, false));
+        input.options[0].disabled = true;
+      }
+      for (var i = 0; i < (f.options || []).length; i++) {
+        var o = new Option(f.options[i], f.options[i]);
+        if (f.preset === i) { o.selected = true; }
+        input.appendChild(o);
+      }
     } else {
       input = document.createElement("input");
       input.type = f.type || "text";
@@ -316,58 +282,6 @@
     });
   }
 
-  function lockSelect(name, value) {
-    var sel = progFields.querySelector('select[name="' + name + '"]');
-    if (!sel || !value) return false;
-    var found = false;
-    for (var i = 0; i < sel.options.length; i++) {
-      if (sel.options[i].value === value) { sel.selectedIndex = i; found = true; break; }
-    }
-    if (!found) return false;
-    sel.disabled = true;
-    var h = document.createElement("input");
-    h.type = "hidden";
-    h.name = name;
-    h.value = value;
-    sel.parentNode.appendChild(h);
-    var hint = el("div", "lockhint", "مقفل على البرنامج الذي فتحت رابطه — للتبديل ارجع لصفحة الدورات.");
-    sel.parentNode.appendChild(hint);
-    return true;
-  }
-
-  function applyProgram(data) {
-    cfg = data;
-    var title = data.title || "برنامج ماجستير";
-    progTitle.textContent = title;
-    progMeta.textContent = [data.kind, data.provider, data.delivery].filter(Boolean).join(" · ");
-    if (data.officialUrl) { progLink.href = data.officialUrl; progLink.hidden = false; }
-    progCard.classList.remove("is-loading");
-
-    document.title = "تسجيل — " + title + " | إتمام";
-    fProgram.value = title;
-    fSubject.value = "تسجيل برنامج — إتمام — " + title;
-
-    renderFields();
-    if (data.masterProgram) lockSelect("برامج الماجستير المهنية المعتمدة", data.masterProgram);
-    if (data.certProgram) lockSelect("تأهيل لشهادات إحترافية", data.certProgram);
-    btn.disabled = false;
-  }
-
-  function failProgram() {
-    document.body.classList.add("is-broken");
-    progCard.style.display = "none";
-  }
-
-  fetch("programs.json", { cache: "no-store" })
-    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function (map) {
-      var data = map[PROGRAM_ID];
-      if (!data) throw new Error("unknown_program");
-      return data;
-    })
-    .then(applyProgram)
-    .catch(failProgram);
-
   function collectPayload() {
     var fields = {};
     form.querySelectorAll("input,select,textarea").forEach(function (e) {
@@ -376,30 +290,34 @@
       if ((e.type === "checkbox" || e.type === "radio") && !e.checked) return;
       fields[e.name] = e.value;
     });
-    return Promise.resolve({ kind: "master", job: fProgram.value, subject: fSubject.value, fields: fields, files: [], page: location.href });
+    return { kind: "master", job: fProgram.value, subject: fSubject.value, fields: fields, files: [], page: location.href };
   }
 
+  renderFields();
+
   form.addEventListener("submit", function (e) {
-    var name = (form.elements["الاسم باللغة العربية"] || {}).value || "";
-    fSubject.value = "تسجيل برنامج — " + (name.trim() || "متقدم") + " — " + ((cfg && cfg.title) || "");
+    var nameEl = form.elements["الاسم باللغة العربية"];
+    var progEl = form.elements["برامج الماجستير المهنية المعتمدة"];
+    var who = (nameEl && nameEl.value || "").trim();
+    var prog = (progEl && progEl.value || "").trim();
+    fProgram.value = prog;
+    fSubject.value = "تسجيل برنامج — " + (who || "متقدم") + " — " + prog;
 
     if (ENDPOINT) {
       e.preventDefault();
       btn.textContent = "جارٍ الإرسال…";
       btn.style.opacity = ".75";
       btn.style.pointerEvents = "none";
-      collectPayload()
-        .then(function (payload) {
-          return fetch(ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
-          });
-        })
+      var payload = collectPayload();
+      fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      })
         .then(function (r) { return r.json(); })
         .then(function (res) {
-          if (!res || res.ok !== true) throw new Error("endpoint_failed");
-          window.location.href = "master.html?program=" + encodeURIComponent(PROGRAM_ID) + "&sent=1";
+          if (!res || !res.ok) throw new Error("endpoint_failed");
+          window.location.href = "master.html?sent=1";
         })
         .catch(function () { form.submit(); });
       return;
