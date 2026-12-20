@@ -87,6 +87,7 @@
     <div class="admin-tabs" role="tablist">
       <button class="atab is-active" data-panel="panelJobs" type="button">الوظايف</button>
       <button class="atab" data-panel="panelCourses" type="button">الدورات</button>
+      <button class="atab" data-panel="panelRequests" id="tabRequests" type="button">طلبات الماجستير</button>
       <button class="atab" data-panel="panelContacts" type="button">التواصل</button>
       <button class="atab" data-panel="panelTexts" type="button">النصوص</button>
       <button class="atab" data-panel="panelLogos" type="button">الصور</button>
@@ -109,6 +110,30 @@
       </div>
       <div id="courseEditor"></div>
       <div id="coursesAdmin"></div>
+    </section>
+
+    <section class="apanel" id="panelRequests" style="display:none">
+      <div class="apanel__head">
+        <h2>طلبات تسجيل الماجستير</h2>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn--outline btn--sm" id="reqTokenBtn" type="button">تغيير الرمز</button>
+          <button class="btn btn--primary btn--sm" id="reqRefresh" type="button">تحديث</button>
+        </div>
+      </div>
+      <div class="aform" id="reqTokenBox" style="display:none">
+        <div class="field">
+          <label for="reqToken">رمز قراءة الطلبات</label>
+          <input id="reqToken" dir="ltr" placeholder="etm_..." autocomplete="off">
+          <div class="admin-hint">الرمز يُحفظ في هذا المتصفح فقط، ويُطلب مرة واحدة على كل جهاز.</div>
+        </div>
+        <div class="aform__acts"><button class="btn btn--primary btn--sm" id="reqTokenSave" type="button">حفظ الرمز</button></div>
+      </div>
+      <div class="admin-grid" style="margin-bottom:14px">
+        <div class="field"><label for="reqSearch">بحث</label><input id="reqSearch" placeholder="اسم، جوال، أو إيميل"></div>
+        <div class="field"><label for="reqProgram">البرنامج</label><select id="reqProgram"><option value="">كل البرامج</option></select></div>
+      </div>
+      <div id="reqList"></div>
+      <p class="admin-hint">كل طلب يوصل هنا لحظة الإرسال، وتوصل نسخة على إيميل etmamjob1@gmail.com. الأحدث في الأعلى.</p>
     </section>
 
     <section class="apanel" id="panelContacts" style="display:none">
@@ -152,6 +177,146 @@
   </div>
 </div>
 
+<script>
+(function () {
+  "use strict";
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbxsRx41kERVzP4wHo3F8TIl5xresn3ddcqgy0yk3WE7OQAlzW9RCqiRXAZ6nkGCbqhLUA/exec";
+  var KEY = "etmamReqToken";
+  var items = [];
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var token = function () { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } };
+
+  function when(iso) {
+    if (!iso) return "";
+    var t = new Date(iso);
+    if (isNaN(t)) return "";
+    try {
+      return new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Riyadh" }).format(t);
+    } catch (e) { return t.toISOString().slice(0, 16).replace("T", " "); }
+  }
+
+  function haystack(r) {
+    return [r.name_ar, r.name_en, r.phone, r.email, r.city, r.company, r.master_program, r.cert_program].filter(Boolean).join(" ").toLowerCase();
+  }
+
+  function render() {
+    var box = $("#reqList");
+    if (!box) return;
+    var q = ($("#reqSearch").value || "").trim().toLowerCase();
+    var prog = $("#reqProgram").value || "";
+    var list = items.filter(function (r) {
+      if (q && haystack(r).indexOf(q) === -1) return false;
+      if (prog && (r.master_program || "") !== prog && (r.cert_program || "") !== prog) return false;
+      return true;
+    });
+    if (!list.length) {
+      box.innerHTML = '<p class="admin-empty">' + (items.length ? "ما فيه طلبات مطابقة للبحث." : "ما فيه طلبات لسه — أول ما يرسل أحد الاستمارة تظهر هنا.") + '</p>';
+      return;
+    }
+    box.innerHTML = list.map(function (r, i) {
+      var title = esc(r.name_ar || r.name_en || "بدون اسم");
+      var progName = esc(r.master_program || r.cert_program || "");
+      var line = [when(r.when), r.phone ? esc(r.phone) : "", r.city ? esc(r.city) : ""].filter(Boolean).join(" · ");
+      return '<div class="arow">' +
+        '<div class="arow__main"><b>' + title + (progName ? " — " + progName : "") + '</b><span>' + line + '</span></div>' +
+        '<div class="arow__acts"><button class="btn btn--outline btn--xs" type="button" data-open="' + i + '">التفاصيل</button></div>' +
+        '</div><div class="req-detail" id="reqd-' + i + '" style="display:none"></div>';
+    }).join("");
+  }
+
+  function detail(r) {
+    var rows = [
+      ["التاريخ", when(r.when)], ["الاسم بالعربية", r.name_ar], ["الاسم بالإنجليزية", r.name_en],
+      ["النوع", r.gender], ["الجوال (واتساب)", r.phone], ["البريد", r.email],
+      ["البلد والمدينة", r.city], ["جهة العمل", r.company], ["كود الخصم", r.discount],
+      ["كيف عرف عنا", r.source], ["برنامج الماجستير", r.master_program],
+      ["الشهادة الاحترافية", r.cert_program], ["البرنامج المفتوح", r.program_title], ["صفحة الطلب", r.page]
+    ].filter(function (x) { return x[1]; });
+    var phone = String(r.phone || "").replace(/[^0-9]/g, "");
+    return '<div class="aform" style="margin:0 0 12px">' +
+      '<table style="width:100%;border-collapse:collapse;font-size:.9rem">' +
+      rows.map(function (x) {
+        return '<tr><td style="padding:6px 0;color:var(--text-muted);white-space:nowrap;vertical-align:top">' + esc(x[0]) +
+          '</td><td style="padding:6px 10px;font-weight:600;word-break:break-word">' + esc(x[1]) + '</td></tr>';
+      }).join("") +
+      '</table><div class="aform__acts">' +
+      (phone ? '<a class="btn btn--outline btn--xs" href="https://wa.me/' + esc(phone) + '" target="_blank" rel="noopener">واتساب</a>' : "") +
+      (r.email ? '<a class="btn btn--outline btn--xs" href="mailto:' + esc(r.email) + '">إيميل</a>' : "") +
+      '</div></div>';
+  }
+
+  function fillPrograms() {
+    var sel = $("#reqProgram");
+    if (!sel || sel.dataset.filled === "1") return;
+    var names = [];
+    items.forEach(function (r) {
+      [r.master_program, r.cert_program].forEach(function (n) { if (n && names.indexOf(n) === -1) names.push(n); });
+    });
+    names.sort();
+    names.forEach(function (n) { var o = document.createElement("option"); o.value = n; o.textContent = n; sel.appendChild(o); });
+    sel.dataset.filled = "1";
+  }
+
+  function load() {
+    var box = $("#reqList");
+    if (!box) return;
+    var t = token();
+    if (!t) {
+      $("#reqTokenBox").style.display = "block";
+      box.innerHTML = '<p class="admin-hint">أدخل رمز قراءة الطلبات مرة واحدة، ويُحفظ في هذا المتصفح.</p>';
+      return;
+    }
+    box.innerHTML = '<p class="admin-hint">جارٍ تحميل الطلبات…</p>';
+    fetch(ENDPOINT + "?action=list&token=" + encodeURIComponent(t), { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || d.ok !== true) throw new Error(d && d.error === "unauthorized" ? "الرمز غير صحيح." : "تعذّر تحميل الطلبات.");
+        items = Array.isArray(d.items) ? d.items : [];
+        fillPrograms();
+        render();
+      })
+      .catch(function (e) {
+        box.innerHTML = '<p class="admin-empty">' + esc(e.message || e) + '</p>';
+        $("#reqTokenBox").style.display = "block";
+      });
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.closest && t.closest("#tabRequests")) { load(); return; }
+    if (t.closest && t.closest("#reqRefresh")) { load(); return; }
+    if (t.closest && t.closest("#reqTokenBtn")) {
+      var b = $("#reqTokenBox");
+      b.style.display = b.style.display === "block" ? "none" : "block";
+      $("#reqToken").value = token();
+      return;
+    }
+    if (t.closest && t.closest("#reqTokenSave")) {
+      try { localStorage.setItem(KEY, ($("#reqToken").value || "").trim()); } catch (err) {}
+      $("#reqTokenBox").style.display = "none";
+      load();
+      return;
+    }
+    var open = t.closest && t.closest("[data-open]");
+    if (open) {
+      var i = open.getAttribute("data-open");
+      var d = document.getElementById("reqd-" + i);
+      if (!d) return;
+      if (d.style.display === "block") { d.style.display = "none"; return; }
+      d.innerHTML = detail(items[Number(i)] || {});
+      d.style.display = "block";
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    if (e.target && e.target.id === "reqSearch") render();
+  });
+  document.addEventListener("change", function (e) {
+    if (e.target && e.target.id === "reqProgram") render();
+  });
+})();
+</script>
 <script type="module" src="assets/js/admin.js"></script>
 </body>
 </html>
