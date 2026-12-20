@@ -32,6 +32,7 @@
   .jobcard .tag{display:inline-flex;align-items:center;gap:6px;background:var(--brand-50);color:var(--brand-700);border:1px solid var(--brand-200);border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;white-space:nowrap}
   .jobcard a.official{display:inline-block;font-size:11.5px;color:var(--ink-500);margin-top:10px;text-decoration:underline;text-underline-offset:3px}
   .jobcard a.official:hover{color:var(--ink-800)}
+  .jobcard.is-loading b,.jobcard.is-loading .meta{opacity:.45}
 
   .ap-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:24px 22px;margin-top:18px}
   .fs{border:0;padding:0;margin:0 0 8px}
@@ -55,8 +56,15 @@
   .filebox .picked{margin-top:8px;font-size:11.5px;font-weight:700;color:var(--ok-600);word-break:break-word}
 
   .ap-submit{width:100%;margin-top:22px;font-size:1rem;padding:16px 22px}
+  .ap-submit[disabled]{opacity:.55;pointer-events:none}
   .ap-fine{font-size:11.5px;color:var(--text-muted);margin-top:12px;line-height:1.75;text-align:center}
   .ap-fine a{color:var(--ink-700);text-decoration:underline;text-underline-offset:3px}
+
+  .ap-error{display:none;background:#fff;border:1px solid #f0c7c2;border-radius:var(--radius-lg);padding:22px;margin-top:18px;text-align:center}
+  .ap-error b{display:block;color:var(--danger-600);font-size:1rem}
+  .ap-error p{font-size:.9rem;color:var(--text-muted);margin-top:8px;line-height:1.8}
+  .is-broken .ap-error{display:block}
+  .is-broken .ap-form-card{display:none}
 
   .done{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-lift);padding:34px 24px;margin-top:-72px;position:relative;z-index:3;text-align:center}
   .done .tick{width:64px;height:64px;border-radius:50%;background:var(--ok-100);color:var(--ok-600);display:grid;place-items:center;margin:0 auto 16px}
@@ -64,6 +72,7 @@
   .done p{color:var(--text-muted);font-size:.95rem;margin-top:10px;line-height:1.9;max-width:46ch;margin-inline:auto}
   .done .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
   .is-sent .ap-form-card{display:none}
+  .is-sent .ap-error{display:none}
   .is-sent .done{display:block}
   .is-sent .jobcard{display:none}
 
@@ -99,15 +108,15 @@
   <div class="ap-wrap">
 
     <!-- ===== بيانات الوظيفة ===== -->
-    <section class="jobcard" aria-label="بيانات الوظيفة">
+    <section class="jobcard is-loading" id="jobCard" aria-label="بيانات الوظيفة">
       <div class="jobcard__row">
         <div>
-          <b>أخصائي مشتريات — Specialist · Procurement</b>
-          <span class="meta">شركة قدية للاستثمار (Qiddiya Investment Company) · الرياض · دوام حضوري</span>
+          <b id="jobTitle">جارٍ تحميل بيانات الوظيفة…</b>
+          <span class="meta" id="jobMeta">&nbsp;</span>
         </div>
         <span class="tag">التقديم نيابةً عنك</span>
       </div>
-      <a class="official" href="https://apply.workable.com/qiddiya-investment-company-1/j/706B49EA29/" target="_blank" rel="noopener">صفحة الوظيفة الرسمية على بوابة قدية</a>
+      <a class="official" id="jobLink" href="#" target="_blank" rel="noopener" hidden>صفحة الوظيفة الرسمية</a>
     </section>
 
     <!-- ===== رسالة النجاح ===== -->
@@ -116,10 +125,19 @@
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
       </div>
       <h2>وصلتنا بياناتك، شكرًا لك</h2>
-      <p>استلمنا الاستمارة ومرفقاتها. فريق إتمام يراجع البيانات ويتولى التقديم على وظيفة أخصائي المشتريات في قدية، ونرجع لك على واتساب بتأكيد التقديم.</p>
+      <p>استلمنا الاستمارة ومرفقاتها. فريق إتمام يراجع البيانات ويتولى التقديم نيابةً عنك، ونرجع لك على واتساب بتأكيد التقديم.</p>
       <div class="acts">
         <a class="btn btn--primary" href="https://wa.me/966561089688" target="_blank" rel="noopener">تواصل معنا على واتساب</a>
-        <a class="btn btn--outline" href="apply.html">إرسال طلب آخر</a>
+        <a class="btn btn--outline" id="againLink" href="apply.html">إرسال طلب آخر</a>
+      </div>
+    </section>
+
+    <!-- ===== خطأ تحميل الوظيفة ===== -->
+    <section class="ap-error" id="errorBox">
+      <b>تعذّر تحميل بيانات الوظيفة</b>
+      <p>الرابط ناقص أو غير صحيح. تواصل معنا على واتساب ونرسل لك الرابط الصحيح للوظيفة.</p>
+      <div class="acts" style="margin-top:14px">
+        <a class="btn btn--primary" href="https://wa.me/966561089688" target="_blank" rel="noopener">تواصل على واتساب</a>
       </div>
     </section>
 
@@ -131,11 +149,11 @@
             enctype="multipart/form-data">
 
         <!-- إعدادات الإرسال -->
-        <input type="hidden" name="_subject" id="fSubject" value="تقديم وظيفة — أخصائي مشتريات (قدية) — إتمام">
+        <input type="hidden" name="_subject" id="fSubject" value="تقديم وظيفة — إتمام">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://etmamjob.github.io/apply.html?sent=1">
-        <input type="hidden" name="الوظيفة المتقدم عليها" value="أخصائي مشتريات — Qiddiya Investment Company (الرياض)">
+        <input type="hidden" name="_next" id="fNext" value="https://etmamjob.github.io/apply.html?sent=1">
+        <input type="hidden" name="الوظيفة المتقدم عليها" id="fJob" value="">
         <!-- فخ السبام -->
         <div aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
 
@@ -204,7 +222,7 @@
             <div class="field">
               <label for="phone">رقم الجوال / واتساب <span class="req">*</span></label>
               <input id="phone" name="رقم الجوال (واتساب)" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="+966 5X XXX XXXX" required>
-              <div class="hint">مع كود الدولة. نراسلك عليه لتأكيد التقديم.</div>
+              <div class="hint">مع رمز الدولة. نراسلك عليه لتأكيد التقديم.</div>
             </div>
           </div>
         </fieldset>
@@ -245,14 +263,14 @@
           <div class="fs__t">الخبرة والراتب</div>
           <div class="grid2">
             <div class="field full">
-              <label for="exp">سنوات الخبرة ذات الصلة (المشتريات) <span class="req">*</span></label>
+              <label for="exp">سنوات الخبرة ذات الصلة <span class="req">*</span></label>
               <input id="exp" name="سنوات الخبرة ذات الصلة" type="number" inputmode="decimal" min="0" max="40" step="0.5" placeholder="مثال: 3" required>
-              <div class="hint">لو الخبرة في مجال قريب (عقود، سلاسل إمداد، مشاريع) اذكرها في خانة الخبرة العملية.</div>
+              <div class="hint">إذا كانت خبرتك في مجال قريب فاذكرها في حقل الخبرة العملية.</div>
             </div>
             <div class="field">
               <label for="cur">الراتب الحالي (ريال شهري) <span class="req">*</span></label>
               <input id="cur" name="الراتب الحالي (ريال شهري)" type="number" inputmode="numeric" min="0" step="100" placeholder="8000" required>
-              <div class="hint">الإجمالي الشهري قبل الخصم. اكتب 0 لو لا يوجد.</div>
+              <div class="hint">الإجمالي الشهري قبل الخصم. اكتب 0 إذا لم يوجد.</div>
             </div>
             <div class="field">
               <label for="expSal">الراتب المتوقع (ريال شهري) <span class="req">*</span></label>
@@ -261,43 +279,10 @@
           </div>
         </fieldset>
 
-        <!-- 5) أسئلة قدية -->
-        <fieldset class="fs">
-          <div class="fs__t">أسئلة التقديم <small>مطلوبة في بوابة قدية</small></div>
-          <div class="grid2">
-            <div class="field full">
-              <label for="coi">هل لديك أنت أو أحد أفراد عائلتك المباشرين أو معارفك المقربين أي تعارض مصالح فعلي أو محتمل مع شركة قدية (علاقات شخصية، مصالح مالية، أو عمل خارجي) قد يؤثر على استقلاليتك أو قراراتك لو تم تعيينك؟ <span class="req">*</span></label>
-              <select id="coi" name="تعارض مصالح" required>
-                <option value="" selected disabled>اختر</option>
-                <option>لا</option>
-                <option>نعم</option>
-              </select>
-            </div>
-            <div class="field full">
-              <label for="coiNote">لو الجواب "نعم"، وضّح باختصار</label>
-              <textarea id="coiNote" name="توضيح تعارض المصالح" rows="2" placeholder="اختياري"></textarea>
-            </div>
-            <div class="field">
-              <label for="pif">هل تعمل حاليًا أو عملت سابقًا بشكل مباشر في صندوق الاستثمارات العامة (PIF) أو إحدى الشركات التابعة له؟ <span class="req">*</span></label>
-              <select id="pif" name="عمل سابق في PIF أو شركة تابعة" required>
-                <option value="" selected disabled>اختر</option>
-                <option>لا</option>
-                <option>نعم</option>
-                <option>لا أعرف</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="qicNow">هل تعمل حاليًا مع قدية بشكل مباشر أو من خلال شريك تنفيذ أو كمستشار؟ <span class="req">*</span></label>
-              <select id="qicNow" name="يعمل حاليًا مع قدية (شريك تنفيذ / مستشار)" required>
-                <option value="" selected disabled>اختر</option>
-                <option>لا</option>
-                <option>نعم</option>
-              </select>
-            </div>
-          </div>
-        </fieldset>
+        <!-- 5) الحقول الخاصة بالوظيفة (تتحمّل من jobs/<id>.json) -->
+        <div id="jobFields"></div>
 
-        <!-- 6) الخبرة التعليمية والعملية -->
+        <!-- 6) الخبرة العملية والتعليم -->
         <fieldset class="fs">
           <div class="fs__t">الخبرة العملية والتعليم <small>اختياري — لكنه يرفع فرصك</small></div>
           <div class="grid2">
@@ -307,11 +292,11 @@
             </div>
             <div class="field full">
               <label for="eduText">التعليم (Education)</label>
-              <textarea id="eduText" name="التعليم" rows="2" placeholder="الجامعة — الدرجة — التخصص — سنة التخرج — المعدل (لو مذكور)."></textarea>
+              <textarea id="eduText" name="التعليم" rows="2" placeholder="الجامعة — الدرجة — التخصص — سنة التخرج — المعدل (إذا ذُكر)."></textarea>
             </div>
             <div class="field full">
               <label for="summary">نبذة عنك (Summary)</label>
-              <textarea id="summary" name="نبذة (Summary)" rows="3" placeholder="٣–٤ أسطر: خبرتك في المشتريات، أهم إنجاز، والشهادات المهنية (CIPP / CIPM / CISCP / CISCM)."></textarea>
+              <textarea id="summary" name="نبذة (Summary)" rows="3" placeholder="٣–٤ أسطر: خبرتك، أهم إنجاز، والشهادات المهنية."></textarea>
             </div>
           </div>
         </fieldset>
@@ -351,12 +336,12 @@
           </div>
         </fieldset>
 
-        <button class="btn btn--primary ap-submit" type="submit" id="submitBtn">
+        <button class="btn btn--primary ap-submit" type="submit" id="submitBtn" disabled>
           أرسل البيانات لفريق إتمام
         </button>
         <p class="ap-fine">
           بياناتك تُستخدم للتقديم على هذه الوظيفة فقط، ولا تُشارك مع أي جهة غير الشركة المُعلنة.
-          لو واجهت مشكلة في الإرسال راسلنا على
+          إذا واجهت مشكلة في الإرسال راسلنا على
           <a href="https://wa.me/966561089688" target="_blank" rel="noopener">واتساب</a>.
         </p>
       </form>
@@ -378,11 +363,36 @@
 <script>
 (function () {
   "use strict";
+
+  /* ============ إعدادات عامة ============ */
+  var DEFAULT_JOB = "706B49EA29";         /* الوظيفة الافتراضية لو الرابط من غير ?job= */
+  var MAX_TOTAL = 9.5 * 1024 * 1024;      /* حد FormSubmit 10MB لكل إرسال */
+
   var form = document.getElementById("applyForm");
   var btn = document.getElementById("submitBtn");
-  var MAX_TOTAL = 9.5 * 1024 * 1024; /* حد FormSubmit 10MB لكل الإرسال */
+  var jobCard = document.getElementById("jobCard");
+  var jobFields = document.getElementById("jobFields");
+  var jobLink = document.getElementById("jobLink");
+  var fSubject = document.getElementById("fSubject");
+  var fJob = document.getElementById("fJob");
+  var againLink = document.getElementById("againLink");
 
-  /* ---------- حالة النجاح ---------- */
+  var job = null;
+
+  /* ============ قراءة معرّف الوظيفة من الرابط ============ */
+  function jobIdFromUrl() {
+    try {
+      var p = new URLSearchParams(window.location.search);
+      var raw = p.get("job") || DEFAULT_JOB;
+      return String(raw).replace(/[^A-Za-z0-9._-]/g, "").slice(0, 60);
+    } catch (e) {
+      return DEFAULT_JOB;
+    }
+  }
+  var JOB_ID = jobIdFromUrl();
+  againLink.href = "apply.html?job=" + encodeURIComponent(JOB_ID);
+
+  /* ============ حالة النجاح بعد الإرسال ============ */
   try {
     var params = new URLSearchParams(window.location.search);
     if (params.get("sent") === "1") {
@@ -394,7 +404,148 @@
     }
   } catch (e) {}
 
-  /* ---------- عرض أسماء الملفات المختارة ---------- */
+  /* ============ بناء الحقول الخاصة بالوظيفة ============ */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function star() {
+    var s = document.createElement("span");
+    s.className = "req";
+    s.textContent = " *";
+    return s;
+  }
+
+  function buildField(f, id) {
+    var wrap = el("div", "field" + (f.wide ? " full" : ""));
+    var label = el("label", null, f.label || f.name || "");
+    label.setAttribute("for", id);
+    if (f.required) label.appendChild(star());
+    wrap.appendChild(label);
+
+    var input, i, opt;
+    if (f.type === "select") {
+      input = document.createElement("select");
+      input.appendChild(new Option("اختر", "", true, false));
+      input.options[0].disabled = true;
+      for (i = 0; i < (f.options || []).length; i++) input.appendChild(new Option(f.options[i], f.options[i]));
+    } else if (f.type === "textarea") {
+      input = document.createElement("textarea");
+      input.rows = f.rows || 3;
+      if (f.placeholder) input.placeholder = f.placeholder;
+    } else if (f.type === "file") {
+      var box = el("div", "filebox");
+      var icon = el("div", "ic");
+      icon.setAttribute("aria-hidden", "true");
+      box.appendChild(icon);
+      box.appendChild(el("b", null, f.label || "إرفاق ملف"));
+      box.appendChild(el("small", null, f.hint || "PDF أو صورة"));
+      input = document.createElement("input");
+      input.type = "file";
+      if (f.accept) input.accept = f.accept;
+      if (f.multiple) input.multiple = true;
+      box.appendChild(input);
+      var picked = el("div", "picked");
+      picked.setAttribute("data-picked", id);
+      box.appendChild(picked);
+      wrap.appendChild(box);
+      input.id = id;
+      input.name = f.name || "مرفق";
+      if (f.required) input.required = true;
+      return wrap;
+    } else {
+      input = document.createElement("input");
+      input.type = f.type || "text";
+      if (f.placeholder) input.placeholder = f.placeholder;
+      if (f.type === "number") { input.inputMode = "decimal"; }
+    }
+
+    input.id = id;
+    input.name = f.name || f.label || ("field_" + id);
+    if (f.required) input.required = true;
+    wrap.appendChild(input);
+
+    if (f.hint && f.type !== "file") wrap.appendChild(el("div", "hint", f.hint));
+    return wrap;
+  }
+
+  function renderJobFields(list) {
+    jobFields.innerHTML = "";
+    if (!list || !list.length) return;
+
+    var groups = [], byGroup = {};
+    list.forEach(function (f, idx) {
+      var g = f.group || "أسئلة إضافية";
+      if (!byGroup[g]) { byGroup[g] = { title: g, note: f.groupNote || "", items: [] }; groups.push(g); }
+      byGroup[g].items.push({ f: f, id: "jf" + idx });
+    });
+
+    groups.forEach(function (g) {
+      var fs = document.createElement("fieldset");
+      fs.className = "fs";
+      var t = el("div", "fs__t", byGroup[g].title);
+      if (byGroup[g].note) t.appendChild(el("small", null, byGroup[g].note));
+      fs.appendChild(t);
+      var grid = el("div", "grid2");
+      byGroup[g].items.forEach(function (it) { grid.appendChild(buildField(it.f, it.id)); });
+      fs.appendChild(grid);
+      jobFields.appendChild(fs);
+    });
+
+    /* عرض أسماء الملفات المختارة */
+    jobFields.querySelectorAll('input[type=file]').forEach(function (inp) {
+      inp.addEventListener("change", function () {
+        var box = jobFields.querySelector('[data-picked="' + inp.id + '"]');
+        if (!box) return;
+        var names = [];
+        for (var i = 0; i < inp.files.length; i++) {
+          names.push(inp.files[i].name + " (" + Math.round(inp.files[i].size / 1024) + "KB)");
+        }
+        box.textContent = names.join(" · ");
+      });
+    });
+  }
+
+  /* ============ تطبيق إعداد الوظيفة ============ */
+  function applyJob(cfg) {
+    job = cfg;
+    var title = cfg.title || "وظيفة";
+    var company = cfg.company || "";
+    var city = cfg.city || "";
+    var workType = cfg.workType || "";
+
+    document.title = "استمارة التقديم — " + title + " | إتمام";
+    document.getElementById("jobTitle").textContent = title;
+    document.getElementById("jobMeta").textContent =
+      [company, city, workType].filter(Boolean).join(" · ");
+
+    if (cfg.officialUrl) {
+      jobLink.href = cfg.officialUrl;
+      jobLink.hidden = false;
+    }
+    jobCard.classList.remove("is-loading");
+
+    fJob.value = [title, company, city ? "(" + city + ")" : ""].filter(Boolean).join(" — ");
+    fSubject.value = "تقديم وظيفة — إتمام — " + (cfg.subject || title);
+
+    renderJobFields(cfg.fields || []);
+    btn.disabled = false;
+  }
+
+  function failJob() {
+    document.body.classList.add("is-broken");
+    jobCard.style.display = "none";
+  }
+
+  fetch("jobs/" + encodeURIComponent(JOB_ID) + ".json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(applyJob)
+    .catch(failJob);
+
+  /* ============ عرض أسماء الملفات الأساسية ============ */
   function showPicked(input) {
     var box = document.querySelector('[data-picked="' + input.id + '"]');
     if (!box) return;
@@ -405,30 +556,27 @@
     box.textContent = names.join(" · ");
   }
   ["cv", "certs"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.addEventListener("change", function () { showPicked(el); });
+    var inp = document.getElementById(id);
+    if (inp) inp.addEventListener("change", function () { showPicked(inp); });
   });
 
-  /* ---------- تحقق من حجم المرفقات + تجهيز الإرسال ---------- */
+  /* ============ تحقق الحجم + عنوان الرسالة ============ */
   form.addEventListener("submit", function (e) {
     var total = 0;
-    ["cv", "certs"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el && el.files) {
-        for (var i = 0; i < el.files.length; i++) total += el.files[i].size;
-      }
+    form.querySelectorAll('input[type=file]').forEach(function (inp) {
+      if (inp.files) for (var i = 0; i < inp.files.length; i++) total += inp.files[i].size;
     });
     if (total > MAX_TOTAL) {
       e.preventDefault();
-      alert("حجم المرفقات كبير (" + (total / (1024 * 1024)).toFixed(1) + " ميجا). الحد الأقصى 9 ميجا لكل إرسال — اضغط الملفات أو أرسل الشهادات على واتساب.");
+      alert("حجم المرفقات كبير (" + (total / (1024 * 1024)).toFixed(1) + " ميجا). الحد الأقصى 9 ميجا لكل إرسال — صغّر الملفات أو أرسل الشهادات على واتساب.");
       return;
     }
 
-    /* عنوان الرسالة باسم المتقدم */
     var f = (document.getElementById("fnameEn").value || "").trim();
     var l = (document.getElementById("lnameEn").value || "").trim();
-    document.getElementById("fSubject").value =
-      "تقديم وظيفة — " + (f + " " + l).trim() + " — أخصائي مشتريات (قدية)";
+    var who = (f + " " + l).trim();
+    var label = job && job.subject ? job.subject : (job && job.title ? job.title : "وظيفة");
+    fSubject.value = "تقديم وظيفة — " + (who || "متقدم") + " — " + label;
 
     btn.textContent = "جارٍ الإرسال…";
     btn.style.opacity = ".75";
