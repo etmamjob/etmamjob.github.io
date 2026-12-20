@@ -197,7 +197,7 @@
   }
 
   function haystack(r) {
-    return [r.name_ar, r.name_en, r.phone, r.email, r.city, r.company, r.master_program, r.cert_program].filter(Boolean).join(" ").toLowerCase();
+    return [r.name_ar, r.name_en, r.phone, r.email, r.city, r.master_program, r.cert_program, r.ref].filter(Boolean).join(" ").toLowerCase();
   }
 
   function render() {
@@ -217,7 +217,7 @@
     box.innerHTML = list.map(function (r, i) {
       var title = esc(r.name_ar || r.name_en || "بدون اسم");
       var progName = esc(r.master_program || r.cert_program || "");
-      var line = [when(r.when), r.phone ? esc(r.phone) : "", r.city ? esc(r.city) : ""].filter(Boolean).join(" · ");
+      var line = [when(r.when), r.phone ? esc(r.phone) : "", r.city ? esc(r.city) : "", r.ref ? "إحالة: " + esc(r.ref) : ""].filter(Boolean).join(" · ");
       return '<div class="arow">' +
         '<div class="arow__main"><b>' + title + (progName ? " — " + progName : "") + '</b><span>' + line + '</span></div>' +
         '<div class="arow__acts"><button class="btn btn--outline btn--xs" type="button" data-open="' + i + '">التفاصيل</button></div>' +
@@ -229,8 +229,8 @@
     var rows = [
       ["التاريخ", when(r.when)], ["الاسم بالعربية", r.name_ar], ["الاسم بالإنجليزية", r.name_en],
       ["النوع", r.gender], ["الجوال (واتساب)", r.phone], ["البريد", r.email],
-      ["البلد والمدينة", r.city], ["جهة العمل", r.company], ["كود الخصم", r.discount],
-      ["كيف عرف عنا", r.source], ["برنامج الماجستير", r.master_program],
+      ["البلد والمدينة", r.city], ["كود الخصم", r.discount], ["الإحالة من", r.ref],
+      ["برنامج الماجستير", r.master_program],
       ["الشهادة الاحترافية", r.cert_program], ["البرنامج المفتوح", r.program_title], ["صفحة الطلب", r.page]
     ].filter(function (x) { return x[1]; });
     var phone = String(r.phone || "").replace(/[^0-9]/g, "");
