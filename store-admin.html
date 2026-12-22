@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة متجر إتمام</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#20060b">
+<link rel="icon" href="3-favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/store.css">
+<style>
+  .adm{max-width:1040px;margin:0 auto;padding:24px 18px 90px}
+  .adm-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--ink-950);color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:18px}
+  .adm-top h1{color:#fff;font-size:1.15rem}
+  .adm-top p{color:rgba(255,255,255,.65);font-size:12px;margin-top:3px}
+  .adm-top__actions{display:flex;gap:8px;flex-wrap:wrap}
+  .adm-tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin-bottom:16px;overflow-x:auto}
+  .adm-tabs button{flex:none;border:0;background:transparent;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--text-muted);padding:9px 16px;border-radius:8px;cursor:pointer}
+  .adm-tabs button.is-on{background:var(--ink-900);color:#fff}
+  .adm-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+  .adm-card h2{font-size:1.05rem;margin-bottom:2px}
+  .adm-card > p.sub{font-size:12.5px;color:var(--text-muted);margin-bottom:14px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-soft)}
+  .row:last-child{border-bottom:0}
+  .row__main{flex:1;min-width:0}
+  .row__main b{font-size:.94rem;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row__main span{font-size:12px;color:var(--text-muted)}
+  .row__actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .mini{border:1px solid var(--line);background:#fff;border-radius:8px;font-family:inherit;font-size:12px;font-weight:700;padding:7px 11px;cursor:pointer;color:var(--ink-800)}
+  .mini:hover{border-color:var(--ink-300);background:var(--surface-sunk)}
+  .mini--dark{background:var(--ink-900);border-color:var(--ink-900);color:#fff}
+  .mini--danger{color:var(--danger-600);border-color:#f0cfcc}
+  .pill-tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--ok-100);color:var(--ok-600)}
+  .pill-tag.off{background:#f1eae2;color:var(--text-muted)}
+  .adm-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .adm-form .full{grid-column:1/-1}
+  .adm-form label{display:block;font-size:12px;font-weight:700;color:var(--ink-700);margin-bottom:4px}
+  .adm-form input,.adm-form select,.adm-form textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-family:inherit;font-size:.9rem}
+  .adm-form textarea{min-height:110px;resize:vertical}
+  .chk-grid{display:flex;flex-wrap:wrap;gap:8px}
+  .chk{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12.5px;cursor:pointer;background:#fff}
+  .chk input{width:auto;margin:0}
+  .thumb-prev{width:100%;max-width:220px;border-radius:10px;border:1px solid var(--line);display:block;margin-top:8px}
+  .adm-status{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:92vw;background:var(--ink-900);color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;font-weight:600;opacity:0;transition:.2s;z-index:90}
+  .adm-status.is-on{opacity:1}
+  .adm-status.bad{background:var(--danger-600)}
+  .login-wrap{max-width:420px;margin:8vh auto 0;padding:0 18px}
+  .login-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:var(--shadow-card)}
+  .login-card h1{font-size:1.3rem;text-align:center}
+  .login-card p{font-size:12.5px;color:var(--text-muted);text-align:center;margin:8px 0 18px}
+  .login-card .field{margin-bottom:12px}
+  .login-msg{font-size:12.5px;color:var(--danger-600);margin-top:10px;text-align:center;min-height:18px}
+  .hint-box{background:var(--brand-50);border:1px solid var(--brand-200);border-radius:10px;padding:11px 13px;font-size:12px;color:var(--brand-700);line-height:1.75;margin-top:14px}
+  .is-hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<!-- ===== Login ===== -->
+<div class="login-wrap" id="loginView">
+  <div class="login-card">
+    <h1>إدارة متجر إتمام</h1>
+    <p>دخول بحساب إتمام الرسمي — نفس إيميل الموقع.</p>
+    <form id="loginForm" autocomplete="on">
+      <div class="field"><label for="admEmail">الإيميل</label><input id="admEmail" type="email" dir="ltr" placeholder="etmamjob1@gmail.com" autocomplete="username"></div>
+      <div class="field"><label for="admPass">كلمة السر</label><input id="admPass" type="password" dir="ltr" autocomplete="current-password"></div>
+      <button class="btn btn--primary btn--block" type="submit" id="loginBtn">دخول</button>
+      <div class="login-msg" id="loginMsg"></div>
+    </form>
+    <div class="hint-box">لو نسيت كلمة السر: من صفحة <a href="admin.html" style="text-decoration:underline">لوحة المدير</a> فيه «نسيت كلمة السر» وتوصل على إيميل إتمام.</div>
+  </div>
+</div>
+
+<!-- ===== App ===== -->
+<div class="adm is-hidden" id="appView">
+  <div class="adm-top">
+    <div>
+      <h1>متجر إتمام</h1>
+      <p id="admSub">عدّل الأسعار والأسماء والصور، واضغط «حفظ ونشر».</p>
+    </div>
+    <div class="adm-top__actions">
+      <a class="mini" href="store.html" target="_blank" rel="noopener">معاينة المتجر ↗</a>
+      <button class="mini mini--dark" id="saveBtn" type="button">حفظ ونشر</button>
+      <button class="mini" id="logoutBtn" type="button">خروج</button>
+    </div>
+  </div>
+
+  <div class="adm-tabs">
+    <button data-tab="products" class="is-on" type="button">الخدمات</button>
+    <button data-tab="cats" type="button">الأقسام</button>
+    <button data-tab="settings" type="button">إعدادات المتجر</button>
+  </div>
+
+  <div id="tab-products">
+    <div class="adm-card">
+      <h2>الخدمات المعروضة في المتجر</h2>
+      <p class="sub">كل تعديل هنا يظهر للزوار فور الحفظ. اسحب من الأزرار لترتيب الظهور.</p>
+      <div id="prodList"></div>
+      <button class="mini mini--dark" id="addProduct" type="button" style="margin-top:14px">+ أضف خدمة جديدة</button>
+    </div>
+    <div class="adm-card is-hidden" id="prodEditor">
+      <h2 id="edTitle">تعديل خدمة</h2>
+      <p class="sub">الأسعار بالريال. اترك الحقول الفاضية إذا ما تحتاجها.</p>
+      <div class="adm-form">
+        <div class="full"><label>اسم الخدمة</label><input id="f_title" type="text"></div>
+        <div><label>القسم</label><select id="f_category"></select></div>
+        <div><label>الترتيب</label><input id="f_order" type="number" min="1"></div>
+        <div><label>السعر (ر.س)</label><input id="f_price" type="number" min="0" step="1"></div>
+        <div><label>السعر قبل الخصم (اختياري)</label><input id="f_oldPrice" type="number" min="0" step="1"></div>
+        <div><label>شارة (اختياري)</label><input id="f_badge" type="text" placeholder="مثال: الأكثر طلباً"></div>
+        <div><label>مدة التسليم</label><input id="f_delivery" type="text" placeholder="مثال: ٢٤ – ٤٨ ساعة"></div>
+        <div class="full"><label>وصف قصير (يظهر في الكرت)</label><input id="f_short" type="text"></div>
+        <div class="full"><label>الوصف الكامل (كل سطر يظهر كفقرة)</label><textarea id="f_long"></textarea></div>
+        <div class="full"><label>المزايا (كل ميزة في سطر)</label><textarea id="f_features" style="min-height:80px"></textarea></div>
+        <div class="full">
+          <label>حقول الطلب اللي تظهر للعميل</label>
+          <div class="chk-grid" id="f_fields"></div>
+        </div>
+        <div class="full">
+          <label>صورة الخدمة</label>
+          <input id="f_image" type="text" placeholder="رابط صورة أو ارفع صورة من جهازك تحت" dir="ltr">
+          <input id="f_imageFile" type="file" accept="image/*" style="margin-top:8px">
+          <img id="f_imagePrev" class="thumb-prev is-hidden" alt="">
+          <div class="hint-box">بدون صورة؟ المتجر يعرض أيقونة أنيقة تلقائياً. الصورة المرفوعة تُضغط تلقائياً وتحفظ داخل بيانات المتجر.</div>
+        </div>
+        <div class="full"><label>رابط الدفع الخاص بهذي الخدمة (اختياري — Whop)</label><input id="f_payUrl" type="text" dir="ltr" placeholder="https://whop.com/..."></div>
+        <div class="full">
+          <label>ظهور الخدمة</label>
+          <div class="chk-grid"><label class="chk"><input id="f_active" type="checkbox"> معروضة للزوار</label></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+        <button class="mini mini--dark" id="edSave" type="button">تم — ارجع للقائمة</button>
+        <button class="mini mini--danger" id="edDelete" type="button">حذف الخدمة</button>
+        <button class="mini" id="edCancel" type="button">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-cats" class="is-hidden">
+    <div class="adm-card">
+      <h2>أقسام المتجر</h2>
+      <p class="sub">الأقسام اللي تظهر في شريط التصنيفات أعلى المتجر.</p>
+      <div id="catList"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+        <input id="newCat" type="text" placeholder="اسم القسم الجديد" style="flex:1;min-width:180px;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-family:inherit">
+        <button class="mini mini--dark" id="addCat" type="button">أضف قسم</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-settings" class="is-hidden">
+    <div class="adm-card">
+      <h2>إعدادات المتجر</h2>
+      <p class="sub">الاسم والوصف وأرقام التواصل ورابط الدفع.</p>
+      <div class="adm-form">
+        <div class="full"><label>اسم المتجر</label><input id="s_name" type="text"></div>
+        <div class="full"><label>سطر الوصف تحت العنوان</label><input id="s_tagline" type="text"></div>
+        <div><label>رقم الواتساب (بصيغة دولية بدون +)</label><input id="s_whatsapp" type="text" dir="ltr" placeholder="966561089688"></div>
+        <div><label>الإيميل</label><input id="s_email" type="text" dir="ltr"></div>
+        <div class="full"><label>أوقات الرد</label><input id="s_hours" type="text"></div>
+        <div class="full"><label>رابط الدفع الافتراضي (Whop)</label><input id="s_whopUrl" type="text" dir="ltr"></div>
+        <div class="full"><label>ملاحظة تظهر في صفحة الدفع</label><input id="s_note" type="text"></div>
+      </div>
+    </div>
+    <div class="adm-card">
+      <h2>حجم البيانات</h2>
+      <p class="sub" id="sizeInfo">—</p>
+      <div class="hint-box">الحد الأقصى لمستند البيانات ١ ميجابايت. إذا قربت من الحد، صغّر الصور أو استخدم روابط صور بدل الرفع.</div>
+    </div>
+  </div>
+</div>
+
+<div class="adm-status" id="admStatus"></div>
+
+<script>
+/* إتمام — بيانات المتجر الافتراضية
+   هذي البيانات تظهر للزوار إذا ما فيه بيانات محفوظة في لوحة المدير.
+   أي تعديل من لوحة المدير (store-admin.html) ينحفظ في Firestore ويغطي هذي القيم فوراً. */
+window.ETMAM_STORE_DEFAULTS = {
+  settings: {
+    name: "متجر إتمام",
+    tagline: "سيرة ذاتية تعبر فلتر ATS، وملف لينكد إن يجيب لك الفرص، وتقديم على وظائف نيابة عنك — كلها من مكان واحد.",
+    whatsapp: "966561089688",
+    email: "etmamjob1@gmail.com",
+    hours: "الأحد – الخميس، 9:00 صباحاً – 6:00 مساءً",
+    whopUrl: "https://whop.com/youssef-hamed-e9b0/cv-writing-63",
+    note: "الدفع عبر بوابة Whop الآمنة، والطلبات تُراجع من فريق إتمام قبل البدء."
+  },
+  categories: [
+    { id: "cv", name: "السيرة الذاتية", order: 1 },
+    { id: "linkedin", name: "لينكد إن", order: 2 },
+    { id: "apply", name: "التقديم على وظائف", order: 3 },
+    { id: "consult", name: "استشارات وأدلة", order: 4 },
+    { id: "bundle", name: "البكجات", order: 5 }
+  ],
+  products: [
+    {
+      id: "cv-arabic", title: "سيرة ذاتية عربي — صياغة وتنسيق ATS",
+      category: "cv", price: 100, oldPrice: 0, badge: "الأكثر طلباً",
+      icon: "cv", active: true, order: 1, delivery: "٢٤ – ٤٨ ساعة",
+      short: "سيرة عربية بصفحة واحدة، مكتوبة على قالب يقرأه ATS، مع إبراز إنجازاتك بالأرقام.",
+      long: "نعيد كتابة سيرتك من الصفر على قالب ATS: عمود واحد، بدون جداول ولا صور، وعناوين أقسام واضحة.\nنحوّل المسؤوليات العامة إلى إنجازات بأرقام، ونرتّب الخبرات والمهارات حسب الوظيفة اللي تستهدفها.\nتستلم نسخة PDF جاهزة للتقديم + نسخة Word تقدر تعدل عليها.\nجولة تعديل واحدة مجاناً بعد التسليم.",
+      features: ["قالب ATS مقروء آلياً", "صفحة واحدة", "نسخة PDF + Word", "تعديل مجاني واحد"],
+      fields: ["targetJob", "cvLink", "experience"],
+      payUrl: ""
+    },
+    {
+      id: "cv-english", title: "سيرة ذاتية إنجليزي ATS",
+      category: "cv", price: 120, oldPrice: 0, badge: "",
+      icon: "cv-en", active: true, order: 2, delivery: "٢٤ – ٤٨ ساعة",
+      short: "سيرة إنجليزية بلغة سوق العمل السعودي، متوافقة مع أنظمة التتبع في الشركات الكبرى.",
+      long: "صياغة إنجليزية مهنية (وليس ترجمة حرفية) بصيغة الماضي للأدوار السابقة، وأفعال قوية في بداية كل سطر.\nكلمات مفتاحية مستخرجة من إعلانات الوظائف في تخصصك، بحيث تظهر سيرتك في نتائج بحث مسؤول التوظيف.\nتستلم نسخة PDF جاهزة + نسخة Word.\nجولة تعديل واحدة مجاناً بعد التسليم.",
+      features: ["لغة إنجليزية مهنية", "كلمات مفتاحية من إعلاناتك", "نسخة PDF + Word", "تعديل مجاني واحد"],
+      fields: ["targetJob", "cvLink", "experience"],
+      payUrl: ""
+    },
+    {
+      id: "cv-express", title: "سيرة ATS فوري — خلال ٦ ساعات",
+      category: "cv", price: 160, oldPrice: 0, badge: "تسليم سريع",
+      icon: "cv-fast", active: true, order: 3, delivery: "خلال ٦ ساعات",
+      short: "نفس خدمة السيرة، لكن بأولوية: تسليمك الملف خلال ٦ ساعات من استلام بياناتك.",
+      long: "للحالات العاجلة: موعد تقديم يقفل اليوم، أو وظيفة نزلت قبل ساعات.\nنفس جودة السيرة الكاملة، لكن داخل قائمة أولويات الفريق.\nالتسليم خلال ٦ ساعات من استلام سيرتك الحالية وبيانات الوظيفة.\nجولة تعديل واحدة مجاناً بعد التسليم.",
+      features: ["أولوية في التنفيذ", "تسليم خلال ٦ ساعات", "نسخة PDF + Word", "تعديل مجاني واحد"],
+      fields: ["targetJob", "cvLink", "experience"],
+      payUrl: ""
+    },
+    {
+      id: "li-pro", title: "تجهيز ملف لينكد إن — أصحاب الخبرات",
+      category: "linkedin", price: 130, oldPrice: 0, badge: "",
+      icon: "li", active: true, order: 4, delivery: "٣ أيام عمل",
+      short: "عنوان مهني محدد، ونبذة بلغة السوق، وترتيب الخبرات والمهارات بحيث يوصلك مسؤول التوظيف.",
+      long: "نبدأ بمراجعة ملفك الحالي، ثم نكتب عنواناً مهنياً يحدد تخصصك ومستواك بدل «باحث عن عمل».\nنبذة About مكتوبة بلغة السوق: من أنت، وش تعمل، وأبرز إنجازين بالأرقام، وش تبحث عنه.\nإعادة ترتيب الخبرات والمهارات والكلمات المفتاحية حسب الوظائف اللي تستهدفها.\nخطة أول أسبوع: مين تتابع، وش تنشر، وكيف تتواصل بدون إزعاج.\nتنفّذ التعديلات على ملفك بمعرفتك، ولا نطلب كلمة سر حسابك.",
+      features: ["عنوان مهني + نبذة", "كلمات مفتاحية للتخصص", "خطة أول أسبوع", "بدون مشاركة كلمة السر"],
+      fields: ["linkedinUrl", "targetJob"],
+      payUrl: ""
+    },
+    {
+      id: "li-student", title: "تجهيز ملف لينكد إن — طلاب وحديثو التخرج",
+      category: "linkedin", price: 90, oldPrice: 0, badge: "لحديثي التخرج",
+      icon: "li-student", active: true, order: 5, delivery: "٣ أيام عمل",
+      short: "ملف يبني حضورك من الصفر: تعليم، مشاريع، تدريب، ومهارات — بلغة سوق العمل.",
+      long: "مصمم لمن ما عنده خبرة عملية بعد: نحوّل مشاريعك الجامعية والتدريب والتطوع إلى خبرة مكتوبة صح.\nعنوان مهني واقعي بدون مبالغة، ونبذة تشرح وين تتجه.\nترتيب المهارات والشهادات، وإضافة المشاريع بأسلوب يلفت نظر مسؤول التوظيف.\nخطة أول أسبوع للتواصل مع الشركات المناسبة لمستواك.",
+      features: ["مناسب لخريج جديد", "مشاريع وتدريب كخبرة", "مهارات وكلمات مفتاحية", "خطة أول أسبوع"],
+      fields: ["linkedinUrl", "targetJob"],
+      payUrl: ""
+    },
+    {
+      id: "li-express", title: "لينكد إن فوري — خلال ٢٤ ساعة",
+      category: "linkedin", price: 175, oldPrice: 0, badge: "تسليم سريع",
+      icon: "li-fast", active: true, order: 6, delivery: "خلال ٢٤ ساعة",
+      short: "تجهيز كامل للملف خلال يوم واحد، لأصحاب الخبرات وحديثي التخرج.",
+      long: "نفس خدمة تجهيز لينكد إن، لكن داخل ٢٤ ساعة من استلام بياناتك.\nمناسب إذا عندك مقابلة قريبة أو recruiter طلب ملفك اليوم.\nيشمل العنوان المهني والنبذة والخبرات والمهارات وخطة أول أسبوع.",
+      features: ["تسليم خلال ٢٤ ساعة", "عنوان ونبذة وخبرات", "كلمات مفتاحية", "خطة أول أسبوع"],
+      fields: ["linkedinUrl", "targetJob"],
+      payUrl: ""
+    },
+    {
+      id: "li-company", title: "لينكد إن للشركات — صفحة الشركة",
+      category: "linkedin", price: 500, oldPrice: 0, badge: "للشركات",
+      icon: "li-co", active: true, order: 7, delivery: "٥ أيام عمل",
+      short: "تجهيز صفحة شركتك: الوصف، التخصصات، أول منشورات، وإعدادات التوظيف.",
+      long: "نبني صفحة الشركة بشكل احترافي: الاسم والوصف والتخصصات والشعار والغلاف.\nإعداد قسم الوظائف، وربط الصفحة بحساب مسؤول التوظيف.\nأول ٣ منشورات جاهزة للنشر (تعريف، خدمة، وظيفة).\nدليل مختصر لإدارة الصفحة بعد التسليم.",
+      features: ["وصف وتخصصات", "قسم وظائف مهيأ", "٣ منشورات جاهزة", "دليل إدارة الصفحة"],
+      fields: ["companyName", "companySite"],
+      payUrl: ""
+    },
+    {
+      id: "apply-5", title: "التقديم على ٥ وظائف نيابة عنك",
+      category: "apply", price: 100, oldPrice: 0, badge: "",
+      icon: "apply", active: true, order: 8, delivery: "٣ أيام عمل",
+      short: "نختار ٥ وظائف مناسبة لتخصصك، نقدّم عليها بملفك، ونبلغك بكل رد يوصل.",
+      long: "نراجع سيرتك ونحدد تخصصك ومستواك، ثم نرشّح ٥ وظائف مناسبة من الوظائف المنشورة والجهات المعلنة.\nنقدّم نيابة عنك برسالة تقديم مكتوبة على مقاس كل إعلان.\nنبلغك بكل رد يوصل، ونجهزك للمقابلة إذا وصلتك دعوة.\nتقدر ترسل لنا وظائف تختارها أنت بدل ما نرشحها.",
+      features: ["٥ وظائف مناسبة", "رسالة تقديم لكل وظيفة", "متابعة الردود", "تقرير بكل تقديم"],
+      fields: ["targetJob", "cvLink", "city"],
+      payUrl: ""
+    },
+    {
+      id: "consult-cv", title: "استشارة سيرة ذاتية — ٣٠ دقيقة",
+      category: "consult", price: 65, oldPrice: 0, badge: "",
+      icon: "consult", active: true, order: 9, delivery: "حسب الموعد",
+      short: "مكالمة صوتية نصف ساعة نراجع فيها سيرتك سطر سطر، ونطلع لك خطة تعديل مكتوبة.",
+      long: "استشارة مباشرة مع فريق إتمام عبر مكالمة أو واتساب صوتي.\nنراجع سيرتك أمامك ونقول لك بالضبط وش ناقص: التنسيق، الكلمات المفتاحية، ترتيب الأقسام، وطريقة عرض الإنجازات.\nتستلم ملاحظات مكتوبة بعد المكالمة تقدر تنفذها بنفسك.\nمناسبة لمن يبي يعرف المشكلة قبل ما يدفع على إعادة كتابة كاملة.",
+      features: ["٣٠ دقيقة مباشرة", "مراجعة سطر بسطر", "ملاحظات مكتوبة", "خطة تعديل واضحة"],
+      fields: ["cvLink", "targetJob", "preferredTime"],
+      payUrl: ""
+    },
+    {
+      id: "consult-quick", title: "استشارة سريعة — ١٥ دقيقة",
+      category: "consult", price: 25, oldPrice: 0, badge: "",
+      icon: "consult-fast", active: true, order: 10, delivery: "حسب الموعد",
+      short: "سؤال محدد يحتاج جواب سريع: وين أقدّم، وكيف أعدّل عنواني، وأي شهادة تناسبني.",
+      long: "مكالمة قصيرة ١٥ دقيقة لسؤال محدد.\nمناسبة لأسئلة مثل: أي وظيفة تناسب تخصصي؟ وش أنقص في سيرتي؟ هل أحتاج شهادة مهنية؟\nتستلم خلاصة مكتوبة بعد المكالمة.",
+      features: ["١٥ دقيقة", "سؤال محدد", "خلاصة مكتوبة", "بدون التزام"],
+      fields: ["targetJob", "preferredTime"],
+      payUrl: ""
+    },
+    {
+      id: "interview-guide", title: "دليل المقابلات الوظيفية (PDF)",
+      category: "consult", price: 50, oldPrice: 0, badge: "تسليم فوري",
+      icon: "guide", active: true, order: 11, delivery: "فوري على الإيميل",
+      short: "أكثر ٣٠ سؤال مقابلة في السوق السعودي، مع طريقة الإجابة وأمثلة جاهزة.",
+      long: "دليل PDF يوصلك على الإيميل فور الدفع.\nيشرح كيف تبني إجابة بثلاث خطوات (الموقف، التصرف، النتيجة)، وكيف تحضّر أمثلة حقيقية من خبرتك.\nيغطي أكثر ٣٠ سؤال مقابلة في السوق السعودي، وأسئلة الرواتب، وأسئلة «حدثني عن نفسك».\nقائمة تحضير قبل المقابلة بيوم.",
+      features: ["تسليم فوري", "٣٠+ سؤال وجواب", "أمثلة جاهزة", "قائمة تحضير"],
+      fields: [],
+      payUrl: ""
+    },
+    {
+      id: "bundle-cv", title: "بكج السيرة: عربي + إنجليزي",
+      category: "bundle", price: 196, oldPrice: 220, badge: "وفّر ٢٤ ريال",
+      icon: "bundle", active: true, order: 12, delivery: "٤٨ ساعة",
+      short: "نسختان لنفس السيرة: عربية وإنجليزية، متوافقتان مع ATS، بسعر أقل من طلبهما منفصلتين.",
+      long: "الأكثر طلباً: أغلب الجهات في السعودية تطلب نسخة عربية، والشركات الكبرى تطلب إنجليزية.\nنكتب السيرة مرة واحدة ونخرج بنسختين متكاملتين (مش ترجمة حرفية).\nكل نسخة على قالب ATS بصفحة واحدة، مع كلمات مفتاحية بلغة الإعلان.\nتستلم ٤ ملفات: PDF و Word للنسختين، + جولة تعديل مجانية لكل نسخة.",
+      features: ["نسختان كاملتان", "توفير عن السعر المنفصل", "٤ ملفات PDF + Word", "تعديل مجاني لكل نسخة"],
+      fields: ["targetJob", "cvLink", "experience"],
+      payUrl: ""
+    }
+  ]
+};
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var PROJECT = "etmam-job1";
+  var KEY = "AIzaSyDchkxgQeatucF-BqV1_kqFm31EBmheQUI";
+  var DOCPATH = "projects/" + PROJECT + "/databases/(default)/documents/artifacts/etmam-official-site/public/data/siteConfig/main";
+  var BASE = "https://firestore.googleapis.com/v1/" + DOCPATH;
+  var AUTH = "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + KEY;
+  var SKEY = "etmam_admin_session";
+  var FIELDS = [
+    ["targetJob", "الوظيفة المستهدفة"], ["cvLink", "رابط السيرة الحالية"], ["experience", "سنوات الخبرة"],
+    ["linkedinUrl", "رابط لينكد إن"], ["city", "المدينة"], ["companyName", "اسم الشركة"],
+    ["companySite", "موقع الشركة"], ["preferredTime", "الوقت المناسب للتواصل"]
+  ];
+  var ICONS = ["cv", "cv-en", "cv-fast", "li", "li-student", "li-fast", "li-co", "apply", "consult", "consult-fast", "guide", "bundle"];
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]); }); };
+
+  var store = { settings: {}, categories: [], products: [] };
+  var editing = -1;
+  var token = null;
+
+  function status(msg, bad) {
+    var el = $("#admStatus");
+    el.textContent = msg;
+    el.className = "adm-status is-on" + (bad ? " bad" : "");
+    clearTimeout(status._t);
+    status._t = setTimeout(function () { el.className = "adm-status"; }, 3600);
+  }
+
+  /* ---------- Firestore encode/decode ---------- */
+  function unwrap(v) {
+    if (!v || typeof v !== "object") return v;
+    if ("stringValue" in v) return v.stringValue;
+    if ("integerValue" in v) return parseInt(v.integerValue, 10);
+    if ("doubleValue" in v) return v.doubleValue;
+    if ("booleanValue" in v) return v.booleanValue;
+    if ("nullValue" in v) return null;
+    if ("arrayValue" in v) return (v.arrayValue.values || []).map(unwrap);
+    if ("mapValue" in v) { var o = {}, f = v.mapValue.fields || {}; Object.keys(f).forEach(function (k) { o[k] = unwrap(f[k]); }); return o; }
+    return v;
+  }
+  function enc(v) {
+    if (v === null || v === undefined) return { nullValue: null };
+    if (typeof v === "string") return { stringValue: v };
+    if (typeof v === "boolean") return { booleanValue: v };
+    if (typeof v === "number") return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+    if (Array.isArray(v)) return { arrayValue: { values: v.map(enc) } };
+    var f = {}; Object.keys(v).forEach(function (k) { f[k] = enc(v[k]); });
+    return { mapValue: { fields: f } };
+  }
+
+  /* ---------- auth ---------- */
+  function session() {
+    try { return JSON.parse(sessionStorage.getItem(SKEY) || "null"); } catch (e) { return null; }
+  }
+  function signIn(email, pass) {
+    return fetch(AUTH, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, password: pass, returnSecureToken: true }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error && j.error.message || "auth"); return j; }); });
+  }
+
+  /* ---------- load/save ---------- */
+  function load() {
+    return fetch(BASE + "?key=" + KEY, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      var f = j.fields || {};
+      var st = f.store ? unwrap(f.store) : {};
+      var d = window.ETMAM_STORE_DEFAULTS || { settings: {}, categories: [], products: [] };
+      store.settings = Object.assign({}, d.settings, st.settings || {});
+      store.categories = (st.categories && st.categories.length ? st.categories : d.categories).slice();
+      store.products = (st.products && st.products.length ? st.products : d.products).map(function (p) { return Object.assign({}, p); });
+      store.products.sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+    });
+  }
+  function save() {
+    if (!token) { status("انتهت الجلسة — سجّل دخول مرة ثانية.", true); return; }
+    var body = { fields: { store: enc({ settings: store.settings, categories: store.categories, products: store.products }) } };
+    $("#saveBtn").disabled = true;
+    fetch(BASE + "?updateMask.fieldPaths=store&key=" + KEY, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error && j.error.message || "save"); return j; }); })
+      .then(function () { status("تم الحفظ — التعديلات ظاهرة الآن في المتجر."); paintSize(); })
+      .catch(function (e) { status("تعذّر الحفظ: " + e.message, true); })
+      .then(function () { $("#saveBtn").disabled = false; });
+  }
+  function paintSize() {
+    var bytes = new Blob([JSON.stringify({ settings: store.settings, categories: store.categories, products: store.products })]).size;
+    $("#sizeInfo").textContent = "بيانات المتجر: " + Math.round(bytes / 1024) + " كيلوبايت من أصل ١٠٢٤ كيلوبايت.";
+  }
+
+  /* ---------- render products ---------- */
+  function renderProducts() {
+    var host = $("#prodList");
+    host.innerHTML = store.products.map(function (p, i) {
+      return '<div class="row"><div class="row__main"><b>' + esc(p.title) + "</b>" +
+        "<span>" + esc(p.price) + " ر.س · " + esc(catName(p.category)) + " · " + esc(p.delivery || "") + "</span></div>" +
+        '<div class="row__actions">' +
+          '<span class="pill-tag' + (p.active === false ? " off" : "") + '">' + (p.active === false ? "مخفية" : "معروضة") + "</span>" +
+          '<button class="mini" data-move="up" data-i="' + i + '" type="button">↑</button>' +
+          '<button class="mini" data-move="down" data-i="' + i + '" type="button">↓</button>' +
+          '<button class="mini mini--dark" data-edit="' + i + '" type="button">تعديل</button>' +
+        "</div></div>";
+    }).join("") || '<p class="sub">ما فيه خدمات بعد.</p>';
+    $$("[data-edit]").forEach(function (b) { b.addEventListener("click", function () { openEditor(Number(b.getAttribute("data-edit"))); }); });
+    $$("[data-move]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = Number(b.getAttribute("data-i")), dir = b.getAttribute("data-move");
+        var j = dir === "up" ? i - 1 : i + 1;
+        if (j < 0 || j >= store.products.length) return;
+        var tmp = store.products[i]; store.products[i] = store.products[j]; store.products[j] = tmp;
+        store.products.forEach(function (p, k) { p.order = k + 1; });
+        renderProducts();
+      });
+    });
+  }
+  function catName(id) { var c = store.categories.filter(function (x) { return x.id === id; })[0]; return c ? c.name : "بدون قسم"; }
+
+  function openEditor(i) {
+    editing = i;
+    var p = i >= 0 ? store.products[i] : { id: "p-" + Date.now().toString(36), title: "", category: (store.categories[0] || {}).id || "cv", price: 0, oldPrice: 0, badge: "", delivery: "", short: "", long: "", features: [], fields: [], image: "", payUrl: "", active: true, order: store.products.length + 1, icon: "cv" };
+    if (i < 0) { store.products.push(p); editing = store.products.length - 1; }
+    $("#edTitle").textContent = i >= 0 ? "تعديل خدمة" : "خدمة جديدة";
+    $("#prodEditor").classList.remove("is-hidden");
+    $("#f_title").value = p.title || "";
+    $("#f_category").innerHTML = store.categories.map(function (c) { return '<option value="' + esc(c.id) + '"' + (p.category === c.id ? " selected" : "") + ">" + esc(c.name) + "</option>"; }).join("");
+    $("#f_order").value = p.order || store.products.length;
+    $("#f_price").value = p.price || 0;
+    $("#f_oldPrice").value = p.oldPrice || "";
+    $("#f_badge").value = p.badge || "";
+    $("#f_delivery").value = p.delivery || "";
+    $("#f_short").value = p.short || "";
+    $("#f_long").value = p.long || "";
+    $("#f_features").value = (p.features || []).join("\n");
+    $("#f_payUrl").value = p.payUrl || "";
+    $("#f_active").checked = p.active !== false;
+    $("#f_image").value = p.image && p.image.indexOf("data:") !== 0 ? p.image : "";
+    $("#f_fields").innerHTML = FIELDS.map(function (f) {
+      var on = (p.fields || []).indexOf(f[0]) >= 0;
+      return '<label class="chk"><input type="checkbox" data-fld="' + f[0] + '"' + (on ? " checked" : "") + "> " + f[1] + "</label>";
+    }).join("");
+    var prev = $("#f_imagePrev");
+    if (p.image) { prev.src = p.image; prev.classList.remove("is-hidden"); } else { prev.classList.add("is-hidden"); }
+    $("#prodEditor").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function commitEditor() {
+    var p = store.products[editing]; if (!p) return;
+    p.title = $("#f_title").value.trim();
+    p.category = $("#f_category").value;
+    p.order = Number($("#f_order").value) || store.products.length;
+    p.price = Number($("#f_price").value) || 0;
+    p.oldPrice = Number($("#f_oldPrice").value) || 0;
+    p.badge = $("#f_badge").value.trim();
+    p.delivery = $("#f_delivery").value.trim();
+    p.short = $("#f_short").value.trim();
+    p.long = $("#f_long").value.trim();
+    p.features = $("#f_features").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+    p.payUrl = $("#f_payUrl").value.trim();
+    p.active = $("#f_active").checked;
+    var imgUrl = $("#f_image").value.trim();
+    if (imgUrl) p.image = imgUrl;
+    p.fields = $$("[data-fld]").filter(function (c) { return c.checked; }).map(function (c) { return c.getAttribute("data-fld"); });
+    store.products.sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+    renderProducts(); paintSize();
+    $("#prodEditor").classList.add("is-hidden");
+    editing = -1;
+    status("محفوظ في الصفحة — اضغط «حفظ ونشر» ليظهر للزوار.");
+  }
+
+  /* ---------- image upload ---------- */
+  $("#f_imageFile").addEventListener("change", function () {
+    var file = this.files && this.files[0]; if (!file) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 900, w = img.width, h = img.height;
+        if (w > max || h > max) { var r = Math.min(max / w, max / h); w = Math.round(w * r); h = Math.round(h * r); }
+        var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+        cv.getContext("2d").drawImage(img, 0, 0, w, h);
+        var data = cv.toDataURL("image/jpeg", 0.72);
+        if (store.products[editing]) store.products[editing].image = data;
+        var prev = $("#f_imagePrev"); prev.src = data; prev.classList.remove("is-hidden");
+        $("#f_image").value = "";
+        paintSize();
+        status("تم تجهيز الصورة (" + Math.round(data.length / 1024) + " كيلوبايت).");
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  });
+
+  /* ---------- categories ---------- */
+  function renderCats() {
+    var host = $("#catList");
+    host.innerHTML = store.categories.map(function (c, i) {
+      return '<div class="row"><div class="row__main"><b>' + esc(c.name) + "</b><span>المعرّف: " + esc(c.id) + "</span></div>" +
+        '<div class="row__actions"><button class="mini" data-rename="' + i + '" type="button">تعديل الاسم</button>' +
+        '<button class="mini mini--danger" data-delcat="' + i + '" type="button">حذف</button></div></div>';
+    }).join("");
+    $$("[data-rename]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = Number(b.getAttribute("data-rename"));
+        var name = prompt("اسم القسم:", store.categories[i].name);
+        if (name && name.trim()) { store.categories[i].name = name.trim(); renderCats(); renderProducts(); }
+      });
+    });
+    $$("[data-delcat]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = Number(b.getAttribute("data-delcat"));
+        if (!confirm("حذف القسم «" + store.categories[i].name + "»؟ الخدمات داخله تحتاج قسم ثاني.")) return;
+        store.categories.splice(i, 1); renderCats();
+      });
+    });
+  }
+  $("#addCat").addEventListener("click", function () {
+    var v = $("#newCat").value.trim(); if (!v) return;
+    store.categories.push({ id: "c-" + Date.now().toString(36), name: v, order: store.categories.length + 1 });
+    $("#newCat").value = ""; renderCats();
+  });
+
+  /* ---------- settings ---------- */
+  function paintSettings() {
+    var s = store.settings;
+    $("#s_name").value = s.name || "";
+    $("#s_tagline").value = s.tagline || "";
+    $("#s_whatsapp").value = s.whatsapp || "";
+    $("#s_email").value = s.email || "";
+    $("#s_hours").value = s.hours || "";
+    $("#s_whopUrl").value = s.whopUrl || "";
+    $("#s_note").value = s.note || "";
+  }
+  function readSettings() {
+    store.settings = {
+      name: $("#s_name").value.trim(), tagline: $("#s_tagline").value.trim(),
+      whatsapp: $("#s_whatsapp").value.replace(/\D/g, ""), email: $("#s_email").value.trim(),
+      hours: $("#s_hours").value.trim(), whopUrl: $("#s_whopUrl").value.trim(), note: $("#s_note").value.trim()
+    };
+    paintSize();
+  }
+
+  /* ---------- tabs ---------- */
+  $$(".adm-tabs button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $$(".adm-tabs button").forEach(function (x) { x.classList.remove("is-on"); });
+      b.classList.add("is-on");
+      var t = b.getAttribute("data-tab");
+      ["products", "cats", "settings"].forEach(function (k) { $("#tab-" + k).classList.toggle("is-hidden", k !== t); });
+      if (t === "settings") paintSettings();
+    });
+  });
+
+  /* ---------- login flow ---------- */
+  $("#loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("#admEmail").value.trim(), pass = $("#admPass").value;
+    $("#loginBtn").disabled = true; $("#loginMsg").textContent = "";
+    signIn(email, pass).then(function (j) {
+      token = j.idToken;
+      sessionStorage.setItem(SKEY, JSON.stringify({ token: j.idToken, email: j.email, exp: Date.now() + (Number(j.expiresIn || 3600) * 1000) }));
+      boot();
+    }).catch(function (err) {
+      var m = String(err.message || "");
+      var msg = /INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND/.test(m) ? "الإيميل أو كلمة السر غير صحيحة."
+        : /TOO_MANY_ATTEMPTS/.test(m) ? "محاولات كثيرة — جرّب بعد شوي."
+        : "تعذّر الدخول: " + m;
+      $("#loginMsg").textContent = msg;
+    }).then(function () { $("#loginBtn").disabled = false; });
+  });
+
+  $("#saveBtn").addEventListener("click", function () {
+    if (!$("#tab-settings").classList.contains("is-hidden")) readSettings();
+    save();
+  });
+  $("#logoutBtn").addEventListener("click", function () {
+    sessionStorage.removeItem(SKEY); token = null;
+    $("#appView").classList.add("is-hidden"); $("#loginView").classList.remove("is-hidden");
+  });
+  $("#addProduct").addEventListener("click", function () { openEditor(-1); });
+  $("#edSave").addEventListener("click", commitEditor);
+  $("#edCancel").addEventListener("click", function () {
+    if (editing >= 0 && !store.products[editing].title) store.products.splice(editing, 1);
+    $("#prodEditor").classList.add("is-hidden"); editing = -1; renderProducts();
+  });
+  $("#edDelete").addEventListener("click", function () {
+    if (editing < 0) return;
+    if (!confirm("حذف «" + store.products[editing].title + "» من المتجر؟")) return;
+    store.products.splice(editing, 1);
+    $("#prodEditor").classList.add("is-hidden"); editing = -1; renderProducts(); paintSize();
+  });
+
+  function boot() {
+    $("#loginView").classList.add("is-hidden");
+    $("#appView").classList.remove("is-hidden");
+    load().then(function () {
+      renderProducts(); renderCats(); paintSettings(); paintSize();
+      var s = session();
+      $("#admSub").textContent = s && s.email ? "مسجّل الدخول: " + s.email : "عدّل الأسعار والأسماء والصور، واضغط «حفظ ونشر».";
+    }).catch(function () { status("تعذّر تحميل بيانات المتجر.", true); });
+  }
+
+  var s = session();
+  if (s && s.token && s.exp > Date.now()) { token = s.token; boot(); }
+})();
+</script>
+</body>
+</html>
