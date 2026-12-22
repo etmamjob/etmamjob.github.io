@@ -39,13 +39,14 @@
     <nav class="nav__links" aria-label="التنقل الرئيسي">
       <div class="nav__item"><a class="nav__link" href="jobs.html">الوظائف</a></div>
       <div class="nav__item">
-        <a class="nav__link" href="services.html">الخدمات المهنية
+        <a class="nav__link" href="store.html">المتجر
           <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </a>
         <div class="dropdown">
-          <a href="services.html#cv">تعديل وصياغة السيرة (ATS)<small>عربي وإنجليزي، صفحة واحدة</small></a>
-          <a href="services.html#linkedin">تطوير ملف لينكد إن<small>عنوان مهني وملف يجذب الـHR</small></a>
-          <a href="services.html#apply">متابعة التقديم على الوظائف<small>نقدّم عنك ونتابع الرد</small></a>
+          <a href="store.html?c=cv">السيرة الذاتية (ATS)<small>عربي وإنجليزي، صفحة واحدة</small></a>
+          <a href="store.html?c=linkedin">ملف لينكد إن<small>عنوان مهني وملف يجذب الـHR</small></a>
+          <a href="store.html?c=apply">التقديم على الوظائف<small>نقدّم عنك ونتابع الرد</small></a>
+          <a href="store.html?c=bundle">البكجات<small>نسختان بسعر أقل</small></a>
         </div>
       </div>
       <div class="nav__item">
@@ -76,11 +77,12 @@
       <button class="drawer__close" id="drawerClose" aria-label="إغلاق">×</button>
     </div>
     <a class="drawer__link" href="jobs.html">الوظائف</a>
-    <a class="drawer__link" href="services.html">الخدمات المهنية</a>
+    <a class="drawer__link" href="store.html">المتجر</a>
     <div class="drawer__sub">
-      <a href="services.html#cv">السيرة الذاتية ATS</a>
-      <a href="services.html#linkedin">لينكد إن</a>
-      <a href="services.html#apply">متابعة التقديم</a>
+      <a href="store.html?c=cv">السيرة الذاتية ATS</a>
+      <a href="store.html?c=linkedin">لينكد إن</a>
+      <a href="store.html?c=apply">التقديم على وظائف</a>
+      <a href="store.html?c=bundle">البكجات</a>
     </div>
     <a class="drawer__link" href="courses.html">دورات مراس</a>
     <a class="drawer__link" href="about.html">عن إتمام</a>
@@ -102,7 +104,7 @@
       <p class="hero__sub">إتمام يجمع ثلاث خطوات في مكان واحد: ننشر الوظائف كما أعلنتها الجهات، نعيد صياغة سيرتك لتصل لمسؤول التوظيف، ونربطك ببرامج مراس التدريبية المعتمدة.</p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="jobs.html">تصفح الوظائف <span class="btn__arrow" aria-hidden="true">←</span></a>
-        <a class="btn btn--onDark" href="services.html#cv">عدّل سيرتك الآن</a>
+        <a class="btn btn--onDark" href="store.html?p=cv-arabic">اطلب سيرتك الآن</a>
       </div>
       <div class="hero__meta">
         <span>✓ لا رسوم على التقديم</span>
@@ -130,11 +132,11 @@
         <span class="quick__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
         دورات مراس
       </a>
-      <a class="quick" href="services.html#cv">
+      <a class="quick" href="store.html?p=cv-arabic">
         <span class="quick__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
         السيرة الذاتية ATS
       </a>
-      <a class="quick" href="services.html#linkedin">
+      <a class="quick" href="store.html?c=linkedin">
         <span class="quick__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4v11H4zM6 4.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11 20h4v-6a2 2 0 1 1 4 0v6h3v-7a5 5 0 0 0-9-3"/></svg></span>
         لينكد إن
       </a>
@@ -214,14 +216,14 @@
         <span class="step__tag">الخطوة 2</span>
         <h3>جهّز سيرتك</h3>
         <p>إعادة صياغة وتنسيق على قالب يقرأه ATS، بنسخة عربية وأخرى إنجليزية.</p>
-        <a class="link-arrow" href="services.html#cv">خدمة السيرة <span aria-hidden="true">←</span></a>
+        <a class="link-arrow" href="store.html?c=cv">خدمة السيرة <span aria-hidden="true">←</span></a>
       </article>
       <article class="step reveal">
         <span class="step__num" aria-hidden="true">3</span>
         <span class="step__tag">الخطوة 3</span>
         <h3>قدّم بثقة</h3>
         <p>نرسل بياناتك للجهة المعلنة، أو نجهّز لك رسالة التقديم وملفك جاهز للإرسال.</p>
-        <a class="link-arrow" href="services.html#apply">متابعة التقديم <span aria-hidden="true">←</span></a>
+        <a class="link-arrow" href="store.html?p=apply-5">متابعة التقديم <span aria-hidden="true">←</span></a>
       </article>
       <article class="step reveal">
         <span class="step__num" aria-hidden="true">4</span>
@@ -234,47 +236,50 @@
   </div>
 </section>
 
-<!-- ===== Services ===== -->
-<section class="sec sec--paper" id="services">
+<!-- ===== Store teaser ===== -->
+<section class="sec sec--paper" id="store">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">خدماتنا</span>
-      <h2 class="h-sec">أربع خدمات، فريق واحد</h2>
-      <p class="lead">كل خدمة قائمة بذاتها، وتُطلب وحدها. وأغلب من يبدأ بالسيرة يعود بعدها للوظائف أو للدورة.</p>
+      <span class="eyebrow">متجر إتمام</span>
+      <h2 class="h-sec">سيرتك وملفك المهني — بأسعار معلنة وطلب أونلاين</h2>
+      <p class="lead">اختر الخدمة، عبّي بياناتك، وادفع. كل خدمة لها سعر واضح ومدة تسليم مكتوبة، وتعديل مجاني بعد التسليم.</p>
     </div>
     <div class="cards2">
       <article class="svc reveal">
         <span class="svc__num" aria-hidden="true">01</span>
-        <span class="svc__ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span>
-        <h3>الوظائف</h3>
-        <p>وظائف في الرياض وجدة والظهران وغيرها، منشورة بتفاصيلها: المسمى، الجهة، المدينة، ونوع الدوام — وبدون رسوم على التقديم.</p>
-        <div class="tags"><span class="tag">وظائف الرياض</span><span class="tag">وظائف جدة</span><span class="tag">عن بُعد</span><span class="tag">حديثي التخرج</span></div>
-        <a class="link-arrow" href="jobs.html">تصفح الوظائف <span aria-hidden="true">←</span></a>
+        <span class="svc__ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+        <h3>سيرة ذاتية عربي — ATS</h3>
+        <p>صفحة واحدة على قالب يقرأه ATS، بإنجازات مكتوبة بالأرقام، ونسخة PDF + Word جاهزة للتقديم.</p>
+        <div class="tags"><span class="tag">من ١٠٠ ر.س</span><span class="tag">تسليم ٢٤–٤٨ ساعة</span></div>
+        <a class="link-arrow" href="store.html?p=cv-arabic">اطلب الخدمة <span aria-hidden="true">←</span></a>
       </article>
       <article class="svc reveal">
         <span class="svc__num" aria-hidden="true">02</span>
-        <span class="svc__ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
-        <h3>السيرة الذاتية ATS</h3>
-        <p>صياغة سيرة متوافقة مع خوارزميات ATS، بنسخة عربية ونسخة إنجليزية، صفحة واحدة، مع إبراز النتائج والمهارات التي يبحث عنها مسؤول التوظيف.</p>
-        <div class="tags"><span class="tag">تنسيق ATS</span><span class="tag">عربي / إنجليزي</span><span class="tag">مراجعة إملائية</span></div>
-        <a class="link-arrow" href="services.html#cv">تفاصيل الخدمة <span aria-hidden="true">←</span></a>
+        <span class="svc__ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18"/><path d="M12 7v13"/></svg></span>
+        <h3>بكج السيرة: عربي + إنجليزي</h3>
+        <p>نسختان لنفس السيرة، عربية وإنجليزية، بسعر أقل من طلبهما منفصلتين — الأكثر طلباً.</p>
+        <div class="tags"><span class="tag">١٩٦ ر.س</span><span class="tag">بدل ٢٢٠</span></div>
+        <a class="link-arrow" href="store.html?p=bundle-cv">اطلب البكج <span aria-hidden="true">←</span></a>
       </article>
       <article class="svc reveal">
         <span class="svc__num" aria-hidden="true">03</span>
-        <span class="svc__ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4v11H4zM6 4.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11 20h4v-6a2 2 0 1 1 4 0v6h3v-7a5 5 0 0 0-9-3"/></svg></span>
-        <h3>لينكد إن والملف المهني</h3>
-        <p>عنوان مهني محدد، ونبذة مكتوبة بلغة السوق، وترتيب الخبرات والمهارات بحيث يجدك مسؤول التوظيف قبل أن يبحث عنك.</p>
-        <div class="tags"><span class="tag">عنوان مهني</span><span class="tag">نبذة About</span><span class="tag">كلمات مفتاحية</span></div>
-        <a class="link-arrow" href="services.html#linkedin">تفاصيل الخدمة <span aria-hidden="true">←</span></a>
+        <span class="svc__ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4"/></svg></span>
+        <h3>تجهيز ملف لينكد إن</h3>
+        <p>عنوان مهني محدد، ونبذة بلغة السوق، وترتيب الخبرات بحيث يوصلك مسؤول التوظيف — للخبرات ولحديثي التخرج.</p>
+        <div class="tags"><span class="tag">من ٩٠ ر.س</span><span class="tag">تسليم ٣ أيام</span></div>
+        <a class="link-arrow" href="store.html?c=linkedin">تصفح الخدمات <span aria-hidden="true">←</span></a>
       </article>
       <article class="svc reveal">
         <span class="svc__num" aria-hidden="true">04</span>
-        <span class="svc__ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></svg></span>
-        <h3>دورات مراس</h3>
-        <p>مسار منفصل بهوية مراس: ماجستير مهني، وتأهيل لشهادات احترافية، وبرامج قصيرة — بشهادات معتمدة ودعم من صندوق هدف.</p>
-        <div class="tags"><span class="tag">MBA</span><span class="tag">PMP</span><span class="tag">SHRM</span><span class="tag">SOCPA</span></div>
-        <a class="link-arrow" href="courses.html">تصفح البرامج <span aria-hidden="true">←</span></a>
+        <span class="svc__ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 10l2.5 2.5L16 7"/></svg></span>
+        <h3>التقديم على ٥ وظائف نيابة عنك</h3>
+        <p>نرشّح ٥ وظائف مناسبة، نقدّم عليها بملفك، ونبلغك بكل رد يوصل — مع تجهيزك للمقابلة.</p>
+        <div class="tags"><span class="tag">١٠٠ ر.س</span><span class="tag">تسليم ٣ أيام</span></div>
+        <a class="link-arrow" href="store.html?p=apply-5">اطلب الخدمة <span aria-hidden="true">←</span></a>
       </article>
+    </div>
+    <div style="text-align:center;margin-top:26px">
+      <a class="btn btn--primary" href="store.html">تصفح كل خدمات المتجر</a>
     </div>
   </div>
 </section>
@@ -550,8 +555,8 @@
         <h4>الشركة</h4>
         <div class="footer__links">
           <a href="about.html">من نحن</a>
-          <a href="services.html">الخدمات المهنية</a>
-          <a href="services.html#cv">السيرة الذاتية ATS</a>
+          <a href="store.html">متجر إتمام</a>
+          <a href="store.html?c=cv">السيرة الذاتية ATS</a>
           <a href="contact.html">تواصل معنا</a>
         </div>
       </div>
@@ -589,3 +594,4 @@
 <script src="assets/js/firestore-live.js"></script>
 </body>
 </html>
+
