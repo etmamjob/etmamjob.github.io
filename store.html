@@ -386,14 +386,16 @@ window.ETMAM_STORE_DEFAULTS = {
     whatsapp: "966561089688",
     email: "etmamjob1@gmail.com",
     hours: "الأحد – الخميس، 9:00 صباحاً – 6:00 مساءً",
-    note: "الدفع عبر بوابة Whop الآمنة، والطلبات تُراجع من فريق إتمام قبل البدء."
+    note: "الدفع عبر بوابة Whop الآمنة، والطلبات تُراجع من فريق إتمام قبل البدء.",
+    removedIds: []
   },
   categories: [
     { id: "cv", name: "السيرة الذاتية", order: 1 },
     { id: "linkedin", name: "لينكد إن", order: 2 },
-    { id: "apply", name: "التقديم على وظائف", order: 3 },
-    { id: "consult", name: "استشارات وأدلة", order: 4 },
-    { id: "bundle", name: "البكجات", order: 5 }
+    { id: "training", name: "تمهير وجدارات", order: 3 },
+    { id: "apply", name: "التقديم على وظائف", order: 4 },
+    { id: "consult", name: "استشارات وأدلة", order: 5 },
+    { id: "bundle", name: "البكجات", order: 6 }
   ],
   products: [
     {
@@ -408,7 +410,7 @@ window.ETMAM_STORE_DEFAULTS = {
     },
     {
       id: "cv-english", title: "سيرة ذاتية إنجليزي ATS",
-      category: "cv", price: 120, oldPrice: 0, badge: "",
+      category: "cv", price: 120, oldPrice: 140, badge: "",
       icon: "cv-en", active: true, order: 2, delivery: "٢٤ – ٤٨ ساعة",
       short: "سيرة إنجليزية بلغة سوق العمل السعودي، متوافقة مع أنظمة التتبع في الشركات الكبرى.",
       long: "صياغة إنجليزية مهنية (وليس ترجمة حرفية) بصيغة الماضي للأدوار السابقة، وأفعال قوية في بداية كل سطر.\nكلمات مفتاحية مستخرجة من إعلانات الوظائف في تخصصك، بحيث تظهر سيرتك في نتائج بحث مسؤول التوظيف.\nتستلم نسخة PDF جاهزة + نسخة Word.\nجولة تعديل واحدة مجاناً بعد التسليم.",
@@ -417,8 +419,8 @@ window.ETMAM_STORE_DEFAULTS = {
       payUrl: ""
     },
     {
-      id: "cv-express", title: "سيرة ATS فوري — خلال ٦ ساعات",
-      category: "cv", price: 160, oldPrice: 0, badge: "تسليم سريع",
+      id: "cv-express", title: "سيرة ذاتية بنظام ATS فوري — خلال ٦ ساعات",
+      category: "cv", price: 160, oldPrice: 200, badge: "تسليم سريع",
       icon: "cv-fast", active: true, order: 3, delivery: "خلال ٦ ساعات",
       short: "نفس خدمة السيرة، لكن بأولوية: تسليمك الملف خلال ٦ ساعات من استلام بياناتك.",
       long: "للحالات العاجلة: موعد تقديم يقفل اليوم، أو وظيفة نزلت قبل ساعات.\nنفس جودة السيرة الكاملة، لكن داخل قائمة أولويات الفريق.\nالتسليم خلال ٦ ساعات من استلام سيرتك الحالية وبيانات الوظيفة.\nجولة تعديل واحدة مجاناً بعد التسليم.",
@@ -427,8 +429,8 @@ window.ETMAM_STORE_DEFAULTS = {
       payUrl: ""
     },
     {
-      id: "li-pro", title: "تجهيز ملف لينكد إن — أصحاب الخبرات",
-      category: "linkedin", price: 130, oldPrice: 0, badge: "",
+      id: "li-pro", title: "لينكد إن لأصحاب الخبرات",
+      category: "linkedin", price: 130, oldPrice: 150, badge: "",
       icon: "li", active: true, order: 4, delivery: "٣ أيام عمل",
       short: "عنوان مهني محدد، ونبذة بلغة السوق، وترتيب الخبرات والمهارات بحيث يوصلك مسؤول التوظيف.",
       long: "نبدأ بمراجعة ملفك الحالي، ثم نكتب عنواناً مهنياً يحدد تخصصك ومستواك بدل «باحث عن عمل».\nنبذة About مكتوبة بلغة السوق: من أنت، وش تعمل، وأبرز إنجازين بالأرقام، وش تبحث عنه.\nإعادة ترتيب الخبرات والمهارات والكلمات المفتاحية حسب الوظائف اللي تستهدفها.\nخطة أول أسبوع: مين تتابع، وش تنشر، وكيف تتواصل بدون إزعاج.\nتنفّذ التعديلات على ملفك بمعرفتك، ولا نطلب كلمة سر حسابك.",
@@ -437,8 +439,8 @@ window.ETMAM_STORE_DEFAULTS = {
       payUrl: ""
     },
     {
-      id: "li-student", title: "تجهيز ملف لينكد إن — طلاب وحديثو التخرج",
-      category: "linkedin", price: 90, oldPrice: 0, badge: "لحديثي التخرج",
+      id: "li-student", title: "لينكد إن للطلاب وحديثي التخرج",
+      category: "linkedin", price: 90, oldPrice: 110, badge: "لحديثي التخرج",
       icon: "li-student", active: true, order: 5, delivery: "٣ أيام عمل",
       short: "ملف يبني حضورك من الصفر: تعليم، مشاريع، تدريب، ومهارات — بلغة سوق العمل.",
       long: "مصمم لمن ما عنده خبرة عملية بعد: نحوّل مشاريعك الجامعية والتدريب والتطوع إلى خبرة مكتوبة صح.\nعنوان مهني واقعي بدون مبالغة، ونبذة تشرح وين تتجه.\nترتيب المهارات والشهادات، وإضافة المشاريع بأسلوب يلفت نظر مسؤول التوظيف.\nخطة أول أسبوع للتواصل مع الشركات المناسبة لمستواك.",
@@ -448,7 +450,7 @@ window.ETMAM_STORE_DEFAULTS = {
     },
     {
       id: "li-express", title: "لينكد إن فوري — خلال ٢٤ ساعة",
-      category: "linkedin", price: 175, oldPrice: 0, badge: "تسليم سريع",
+      category: "linkedin", price: 175, oldPrice: 250, badge: "تسليم سريع",
       icon: "li-fast", active: true, order: 6, delivery: "خلال ٢٤ ساعة",
       short: "تجهيز كامل للملف خلال يوم واحد، لأصحاب الخبرات وحديثي التخرج.",
       long: "نفس خدمة تجهيز لينكد إن، لكن داخل ٢٤ ساعة من استلام بياناتك.\nمناسب إذا عندك مقابلة قريبة أو recruiter طلب ملفك اليوم.\nيشمل العنوان المهني والنبذة والخبرات والمهارات وخطة أول أسبوع.",
@@ -467,8 +469,8 @@ window.ETMAM_STORE_DEFAULTS = {
       payUrl: ""
     },
     {
-      id: "apply-5", title: "التقديم على ٥ وظائف نيابة عنك",
-      category: "apply", price: 100, oldPrice: 0, badge: "",
+      id: "apply-5", title: "خدمة التقديم على الوظائف — تقديم ٥ وظائف نيابة عنك",
+      category: "apply", price: 100, oldPrice: 150, badge: "",
       icon: "apply", active: true, order: 8, delivery: "٣ أيام عمل",
       short: "نختار ٥ وظائف مناسبة لتخصصك، نقدّم عليها بملفك، ونبلغك بكل رد يوصل.",
       long: "نراجع سيرتك ونحدد تخصصك ومستواك، ثم نرشّح ٥ وظائف مناسبة من الوظائف المنشورة والجهات المعلنة.\nنقدّم نيابة عنك برسالة تقديم مكتوبة على مقاس كل إعلان.\nنبلغك بكل رد يوصل، ونجهزك للمقابلة إذا وصلتك دعوة.\nتقدر ترسل لنا وظائف تختارها أنت بدل ما نرشحها.",
@@ -477,9 +479,9 @@ window.ETMAM_STORE_DEFAULTS = {
       payUrl: ""
     },
     {
-      id: "consult-cv", title: "استشارة سيرة ذاتية — ٣٠ دقيقة",
+      id: "consult-cv", title: "استشارة للسيرة الذاتية وحساب لينكد إن",
       category: "consult", price: 65, oldPrice: 0, badge: "",
-      icon: "consult", active: true, order: 9, delivery: "حسب الموعد",
+      icon: "consult", active: true, order: 14, delivery: "حسب الموعد",
       short: "مكالمة صوتية نصف ساعة نراجع فيها سيرتك سطر سطر، ونطلع لك خطة تعديل مكتوبة.",
       long: "استشارة مباشرة مع فريق إتمام عبر مكالمة أو واتساب صوتي.\nنراجع سيرتك أمامك ونقول لك بالضبط وش ناقص: التنسيق، الكلمات المفتاحية، ترتيب الأقسام، وطريقة عرض الإنجازات.\nتستلم ملاحظات مكتوبة بعد المكالمة تقدر تنفذها بنفسك.\nمناسبة لمن يبي يعرف المشكلة قبل ما يدفع على إعادة كتابة كاملة.",
       features: ["٣٠ دقيقة مباشرة", "مراجعة سطر بسطر", "ملاحظات مكتوبة", "خطة تعديل واضحة"],
@@ -487,9 +489,9 @@ window.ETMAM_STORE_DEFAULTS = {
       payUrl: ""
     },
     {
-      id: "consult-quick", title: "استشارة سريعة — ١٥ دقيقة",
+      id: "consult-quick", title: "خدمة استشارة للسيرة الذاتية",
       category: "consult", price: 25, oldPrice: 0, badge: "",
-      icon: "consult-fast", active: true, order: 10, delivery: "حسب الموعد",
+      icon: "consult-fast", active: true, order: 15, delivery: "حسب الموعد",
       short: "سؤال محدد يحتاج جواب سريع: وين أقدّم، وكيف أعدّل عنواني، وأي شهادة تناسبني.",
       long: "مكالمة قصيرة ١٥ دقيقة لسؤال محدد.\nمناسبة لأسئلة مثل: أي وظيفة تناسب تخصصي؟ وش أنقص في سيرتي؟ هل أحتاج شهادة مهنية؟\nتستلم خلاصة مكتوبة بعد المكالمة.",
       features: ["١٥ دقيقة", "سؤال محدد", "خلاصة مكتوبة", "بدون التزام"],
@@ -497,9 +499,39 @@ window.ETMAM_STORE_DEFAULTS = {
       payUrl: ""
     },
     {
+      id: "tamheer", title: "التسجيل في تمهير",
+      category: "training", price: 50, oldPrice: 70, badge: "",
+      icon: "apply", active: true, order: 11, delivery: "١ – ٣ أيام عمل",
+      short: "نسجّل لك في برنامج تمهير ونكمل البيانات والمرفقات حسب الشروط، ونمشي معك خطوة بخطوة.",
+      long: "نتأكد أولاً من أهليتك للبرنامج (سعودي، خريج، ضمن مدة الأهلية) قبل أي دفع.\nننشئ أو نحدّث حسابك على منصة تمهير ونعبّي البيانات الشخصية والتعليمية والمهنية.\nنجهز المرفقات المطلوبة (السيرة، وثيقة التخرج، الهوية) بالصيغة الصحيحة.\nنرشّح لك فرص تدريب مناسبة ونقدّم عليها، ونبلغك بأي رد يوصل.",
+      features: ["فحص الأهلية أولاً", "تعبئة البيانات والمرفقات", "ترشيح فرص مناسبة", "متابعة الردود"],
+      fields: ["targetJob", "city"],
+      payUrl: ""
+    },
+    {
+      id: "jadarat", title: "التسجيل في جدارات",
+      category: "training", price: 50, oldPrice: 70, badge: "",
+      icon: "apply", active: true, order: 12, delivery: "١ – ٣ أيام عمل",
+      short: "نسجّل لك في منصة جدارات ونبني ملفك المهني، ونرشّح الوظائف المناسبة لتخصصك.",
+      long: "إنشاء الحساب وتوثيقه على منصة جدارات.\nبناء الملف المهني: المؤهل، الخبرات، المهارات، والشهادات.\nإضافة شهاداتك (قدرات، تحصيلي، دورات) بالطريقة الصحيحة.\nترشيح وظائف مناسبة لتخصصك على المنصة، ومتابعة التقديمات.",
+      features: ["إنشاء وتوثيق الحساب", "ملف مهني مكتمل", "إضافة الشهادات", "ترشيح ومتابعة"],
+      fields: ["targetJob", "city"],
+      payUrl: ""
+    },
+    {
+      id: "tamheer-jadarat", title: "التسجيل في تمهير + جدارات مع بعض",
+      category: "training", price: 100, oldPrice: 120, badge: "وفّر ٢٠ ريال",
+      icon: "bundle", active: true, order: 13, delivery: "٢ – ٤ أيام عمل",
+      short: "الاثنين بسعر أقل: تسجيل كامل في تمهير وجدارات، مع ترشيح فرص في المنصتين.",
+      long: "باقة تجمع تسجيل تمهير وجدارات مع بعض بسعر أقل من طلبهما منفصلين.\nنبدأ بفحص الأهلية، ثم نكمل التسجيل والملف المهني في المنصتين.\nنجهز المرفقات والشهادات، ونرشّح لك فرص تدريب ووظائف مناسبة.\nتقرير واحد فيه حالة كل منصة وما يحتاج منك.",
+      features: ["المنصتان بسعر أقل", "فحص أهلية", "مرفقات وشهادات", "ترشيح ومتابعة"],
+      fields: ["targetJob", "city"],
+      payUrl: ""
+    },
+    {
       id: "interview-guide", title: "دليل المقابلات الوظيفية (PDF)",
       category: "consult", price: 50, oldPrice: 0, badge: "تسليم فوري",
-      icon: "guide", active: true, order: 11, delivery: "فوري على الإيميل",
+      icon: "guide", active: true, order: 16, delivery: "فوري على الإيميل",
       short: "أكثر ٣٠ سؤال مقابلة في السوق السعودي، مع طريقة الإجابة وأمثلة جاهزة.",
       long: "دليل PDF يوصلك على الإيميل فور الدفع.\nيشرح كيف تبني إجابة بثلاث خطوات (الموقف، التصرف، النتيجة)، وكيف تحضّر أمثلة حقيقية من خبرتك.\nيغطي أكثر ٣٠ سؤال مقابلة في السوق السعودي، وأسئلة الرواتب، وأسئلة «حدثني عن نفسك».\nقائمة تحضير قبل المقابلة بيوم.",
       features: ["تسليم فوري", "٣٠+ سؤال وجواب", "أمثلة جاهزة", "قائمة تحضير"],
@@ -509,7 +541,7 @@ window.ETMAM_STORE_DEFAULTS = {
     {
       id: "bundle-cv", title: "بكج السيرة: عربي + إنجليزي",
       category: "bundle", price: 196, oldPrice: 220, badge: "وفّر ٢٤ ريال",
-      icon: "bundle", active: true, order: 12, delivery: "٤٨ ساعة",
+      icon: "bundle", active: true, order: 17, delivery: "٤٨ ساعة",
       short: "نسختان لنفس السيرة: عربية وإنجليزية، متوافقتان مع ATS، بسعر أقل من طلبهما منفصلتين.",
       long: "الأكثر طلباً: أغلب الجهات في السعودية تطلب نسخة عربية، والشركات الكبرى تطلب إنجليزية.\nنكتب السيرة مرة واحدة ونخرج بنسختين متكاملتين (مش ترجمة حرفية).\nكل نسخة على قالب ATS بصفحة واحدة، مع كلمات مفتاحية بلغة الإعلان.\nتستلم ٤ ملفات: PDF و Word للنسختين، + جولة تعديل مجانية لكل نسخة.",
       features: ["نسختان كاملتان", "توفير عن السعر المنفصل", "٤ ملفات PDF + Word", "تعديل مجاني لكل نسخة"],
@@ -598,6 +630,18 @@ window.ETMAM_STORE_DEFAULTS = {
       state.categories = Array.isArray(st.categories) && st.categories.length ? st.categories : DEFAULTS.categories;
       state.products = products.filter(function (p) { return p && p.title && p.active !== false; })
         .sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+      var removed = (state.settings.removedIds || []);
+      var have = {};
+      state.products.forEach(function (p) { have[p.id] = 1; });
+      (DEFAULTS.products || []).forEach(function (p) {
+        if (p && p.id && !have[p.id] && removed.indexOf(p.id) < 0) state.products.push(p);
+      });
+      state.products.sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+      var haveCat = {};
+      state.categories.forEach(function (c) { haveCat[c.id] = 1; });
+      (DEFAULTS.categories || []).forEach(function (c) {
+        if (c && c.id && !haveCat[c.id]) state.categories.push(c);
+      });
       // ادمج جهات الاتصال الحقيقية من إعدادات الموقع إن وجدت
       if (cfg.contacts) {
         if (cfg.contacts.phone) state.settings.whatsapp = String(cfg.contacts.phone).replace(/\D/g, "");
