@@ -36,6 +36,7 @@
   .mini--danger{color:var(--danger-600);border-color:#f0cfcc}
   .pill-tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--ok-100);color:var(--ok-600)}
   .pill-tag.off{background:#f1eae2;color:var(--text-muted)}
+  .pill-tag.warn{background:var(--warn-100);color:var(--warn-600)}
   .adm-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
   .adm-form .full{grid-column:1/-1}
   .adm-form label{display:block;font-size:12px;font-weight:700;color:var(--ink-700);margin-bottom:4px}
@@ -127,7 +128,9 @@
           <img id="f_imagePrev" class="thumb-prev is-hidden" alt="">
           <div class="hint-box">بدون صورة؟ المتجر يعرض أيقونة أنيقة تلقائياً. الصورة المرفوعة تُضغط تلقائياً وتحفظ داخل بيانات المتجر.</div>
         </div>
-        <div class="full"><label>رابط الدفع الخاص بهذي الخدمة (اختياري — Whop)</label><input id="f_payUrl" type="text" dir="ltr" placeholder="https://whop.com/..."></div>
+        <div class="full"><label>رابط الدفع الخاص بهذي الخدمة (Whop) — مطلوب لكل خدمة</label><input id="f_payUrl" type="text" dir="ltr" placeholder="https://whop.com/youssef-hamed-e9b0/...">
+          <div class="hint-box">كل خدمة لها رابطها. ما فيه رابط موحّد: الخدمة اللي بدون رابط، العميل ما يشوف زر دفع ويطلب عبر واتساب وترسل له رابط المبلغ الصحيح. صفحة Whop تقبل مدى وفيزا وماستركارد وApple Pay.</div>
+        </div>
         <div class="full">
           <label>ظهور الخدمة</label>
           <div class="chk-grid"><label class="chk"><input id="f_active" type="checkbox"> معروضة للزوار</label></div>
@@ -163,7 +166,6 @@
         <div><label>رقم الواتساب (بصيغة دولية بدون +)</label><input id="s_whatsapp" type="text" dir="ltr" placeholder="966561089688"></div>
         <div><label>الإيميل</label><input id="s_email" type="text" dir="ltr"></div>
         <div class="full"><label>أوقات الرد</label><input id="s_hours" type="text"></div>
-        <div class="full"><label>رابط الدفع الافتراضي (Whop)</label><input id="s_whopUrl" type="text" dir="ltr"></div>
         <div class="full"><label>ملاحظة تظهر في صفحة الدفع</label><input id="s_note" type="text"></div>
       </div>
     </div>
@@ -188,7 +190,6 @@ window.ETMAM_STORE_DEFAULTS = {
     whatsapp: "966561089688",
     email: "etmamjob1@gmail.com",
     hours: "الأحد – الخميس، 9:00 صباحاً – 6:00 مساءً",
-    whopUrl: "https://whop.com/youssef-hamed-e9b0/cv-writing-63",
     note: "الدفع عبر بوابة Whop الآمنة، والطلبات تُراجع من فريق إتمام قبل البدء."
   },
   categories: [
@@ -425,6 +426,7 @@ window.ETMAM_STORE_DEFAULTS = {
         "<span>" + esc(p.price) + " ر.س · " + esc(catName(p.category)) + " · " + esc(p.delivery || "") + "</span></div>" +
         '<div class="row__actions">' +
           '<span class="pill-tag' + (p.active === false ? " off" : "") + '">' + (p.active === false ? "مخفية" : "معروضة") + "</span>" +
+          (String(p.payUrl || "").trim() ? "" : '<span class="pill-tag warn">بدون رابط دفع</span>') +
           '<button class="mini" data-move="up" data-i="' + i + '" type="button">↑</button>' +
           '<button class="mini" data-move="down" data-i="' + i + '" type="button">↓</button>' +
           '<button class="mini mini--dark" data-edit="' + i + '" type="button">تعديل</button>' +
@@ -556,14 +558,13 @@ window.ETMAM_STORE_DEFAULTS = {
     $("#s_whatsapp").value = s.whatsapp || "";
     $("#s_email").value = s.email || "";
     $("#s_hours").value = s.hours || "";
-    $("#s_whopUrl").value = s.whopUrl || "";
     $("#s_note").value = s.note || "";
   }
   function readSettings() {
     store.settings = {
       name: $("#s_name").value.trim(), tagline: $("#s_tagline").value.trim(),
       whatsapp: $("#s_whatsapp").value.replace(/\D/g, ""), email: $("#s_email").value.trim(),
-      hours: $("#s_hours").value.trim(), whopUrl: $("#s_whopUrl").value.trim(), note: $("#s_note").value.trim()
+      hours: $("#s_hours").value.trim(), note: $("#s_note").value.trim()
     };
     paintSize();
   }
