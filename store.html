@@ -161,6 +161,7 @@
 .steps-mini span{font-size:11.5px;font-weight:700;color:var(--text-muted);background:var(--surface-sunk);border-radius:999px;padding:5px 11px}
 .steps-mini span.is-on{background:var(--ink-900);color:#fff}
 .notice{display:flex;gap:10px;background:var(--brand-50);border:1px solid var(--brand-200);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--brand-700);line-height:1.75}
+.notice--warn{background:var(--warn-100);border-color:#f0cdb4;color:var(--warn-600)}
 .notice--ok{background:var(--ok-100);border-color:#bde3d3;color:var(--ok-600)}
 .done{max-width:620px;margin:0 auto;text-align:center;padding:56px 20px 70px}
 .done__ico{width:64px;height:64px;border-radius:50%;background:var(--ok-100);color:var(--ok-600);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
@@ -385,7 +386,6 @@ window.ETMAM_STORE_DEFAULTS = {
     whatsapp: "966561089688",
     email: "etmamjob1@gmail.com",
     hours: "الأحد – الخميس، 9:00 صباحاً – 6:00 مساءً",
-    whopUrl: "https://whop.com/youssef-hamed-e9b0/cv-writing-63",
     note: "الدفع عبر بوابة Whop الآمنة، والطلبات تُراجع من فريق إتمام قبل البدء."
   },
   categories: [
@@ -820,26 +820,51 @@ window.ETMAM_STORE_DEFAULTS = {
       "</div></div>";
   }
 
+  function payTargets() {
+    var items = state.cart.length ? state.cart : (readLastOrder().items || []);
+    return items.map(function (i) {
+      var p = byId(i.id);
+      return p ? { p: p, url: String(p.payUrl || "").trim() } : null;
+    }).filter(Boolean);
+  }
+
   function viewPay() {
     var customer = readCustomer();
-    var total = cartTotal();
-    var payUrl = pickPayUrl();
-    setMeta("الدفع | متجر إتمام", "أتم الدفع عبر بوابة Whop الآمنة.");
-    var items = state.cart.map(function (item) {
+    var total = orderTotal();
+    setMeta("الدفع | متجر إتمام", "أتم الدفع عبر بوابة Whop الآمنة — مدى أو فيزا أو Apple Pay.");
+    var items = orderItems().map(function (item) {
       var p = byId(item.id); if (!p) return "";
       return '<div class="sum-item"><span class="sum-item__t">' + esc(p.title) + " × " + (item.qty || 1) + "</span><b>" + money(Number(p.price) * (item.qty || 1)) + "</b></div>";
     }).join("");
+
+    var targets = payTargets();
+    var missing = targets.filter(function (t) { return !t.url; });
+    var seen = {}, urls = [];
+    targets.forEach(function (t) { if (t.url && !seen[t.url]) { seen[t.url] = 1; urls.push({ url: t.url, title: t.p.title }); } });
+
+    var payButtons;
+    if (missing.length) {
+      payButtons = '<div class="notice notice--warn"><span>خدمة «' + esc(missing[0].p.title) + '» لها رابط دفع خاص يوصل بعد تأكيد الطلب. أرسل تفاصيل طلبك على واتساب الآن، ونرد عليك برابط الدفع بالمبلغ الصحيح — لا تدفع عبر أي رابط ثاني.</span></div>' +
+        '<div class="pay-actions">' +
+          '<a class="btn btn--primary" href="https://wa.me/' + esc(state.settings.whatsapp) + '" target="_blank" rel="noopener" data-order-wa>أرسل الطلب واستلم رابط الدفع</a>' +
+        "</div>";
+    } else {
+      payButtons = '<div class="notice"><span>المبلغ المطلوب: <b>' + money(total) + '</b> — يظهر نفس المبلغ في صفحة الدفع. لو ظهر مبلغ مختلف، لا تدفع وأرسل لنا الطلب على واتساب.</span></div>' +
+        '<div class="pay-actions">' +
+        urls.map(function (u, i) {
+          return '<a class="btn ' + (i === 0 ? "btn--primary" : "btn--ghost") + '" href="' + esc(u.url) + '" target="_blank" rel="noopener" data-paid>ادفع الآن عبر Whop' + (urls.length > 1 ? " — " + esc(u.title) : "") + "</a>";
+        }).join("") +
+        '<button class="btn btn--ghost" data-go="done" type="button">دفعت — آخر خطوة</button>' +
+        '<a class="btn btn--ghost" href="https://wa.me/' + esc(state.settings.whatsapp) + '" target="_blank" rel="noopener" data-order-wa>أرسل التفاصيل على واتساب</a>' +
+        "</div>";
+    }
+
     return '<div class="wrap"><div class="crumbs"><a href="store.html">المتجر</a><span>/</span>الدفع</div>' +
       '<div class="checkout">' +
         '<div class="card-box">' +
           '<div class="steps-mini"><span>١. الخدمة</span><span>٢. بياناتك</span><span class="is-on">٣. الدفع</span></div>' +
-          "<h2>الدفع</h2><p class=\"sub\">الدفع عبر بوابة Whop الآمنة — بطاقة مدى أو فيزا أو Apple Pay حسب المتاح في الصفحة.</p>" +
-          '<div class="notice"><span>المبلغ المطلوب: <b>' + money(total) + "</b> — إذا ظهر لك مبلغ مختلف في صفحة الدفع، لا تدفع وأرسل لنا الطلب على واتساب ونرسل لك رابط المبلغ الصحيح.</span></div>" +
-          '<div class="pay-actions">' +
-            '<a class="btn btn--primary" href="' + esc(payUrl) + '" target="_blank" rel="noopener" data-paid>ادفع الآن عبر Whop</a>' +
-            '<button class="btn btn--ghost" data-go="done" type="button">دفعت — آخر خطوة</button>' +
-            '<a class="btn btn--ghost" href="https://wa.me/' + esc(state.settings.whatsapp) + '" target="_blank" rel="noopener" data-order-wa>أرسل التفاصيل على واتساب</a>' +
-          "</div>" +
+          "<h2>الدفع</h2><p class=\"sub\">الدفع داخل بوابة Whop الآمنة: مدى، فيزا، ماستركارد، و<strong>Apple Pay</strong> إذا ظهر زرها في الصفحة (يظهر على سفاري وأجهزة آيفون وماك).</p>" +
+          payButtons +
           '<p class="pay-note">بياناتك: ' + esc(customer.fullName || "") + " · " + esc(customer.phone || "") + " · " + esc(customer.email || "") + "</p>" +
         "</div>" +
         '<aside class="summary"><h2>ملخص الدفع</h2>' + items +
@@ -868,11 +893,6 @@ window.ETMAM_STORE_DEFAULTS = {
   }
   function saveCustomer(obj) {
     try { sessionStorage.setItem("etmam_customer", JSON.stringify(obj)); } catch (e) {}
-  }
-  function pickPayUrl() {
-    var first = state.cart[0] ? byId(state.cart[0].id) : null;
-    if (first && first.payUrl) return first.payUrl;
-    return state.settings.whopUrl || "https://whop.com/youssef-hamed-e9b0/cv-writing-63";
   }
   function saveLastOrder() {
     var snap = { items: state.cart.map(function (i) { return { id: i.id, qty: i.qty || 1, data: i.data || {} }; }) };
