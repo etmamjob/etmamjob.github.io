@@ -109,7 +109,7 @@
 </head>
 <body>
 <script>
-/* guard: certain referral refs must not open the form */
+/* guard: certain referral refs open nothing at all */
 (function () {
   var raw = "";
   try { raw = new URLSearchParams(window.location.search).get("ref") || ""; } catch (e) { raw = ""; }
@@ -119,7 +119,12 @@
     .replace(/\s+/g, " ")
     .trim();
   if (/أمنية|امنية|محمود صفوت/.test(norm)) {
-    window.location.replace("index.html");
+    try { window.stop(); } catch (e) {}
+    try { document.documentElement.innerHTML = ""; } catch (e) {}
+    try { location.replace("about:blank"); } catch (e) {}
+    document.addEventListener("DOMContentLoaded", function () {
+      try { document.documentElement.innerHTML = ""; document.title = ""; } catch (e) {}
+    });
   }
 })();
 </script>
