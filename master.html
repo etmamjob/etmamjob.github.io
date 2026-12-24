@@ -108,6 +108,21 @@
 </style>
 </head>
 <body>
+<script>
+/* guard: certain referral refs must not open the form */
+(function () {
+  var raw = "";
+  try { raw = new URLSearchParams(window.location.search).get("ref") || ""; } catch (e) { raw = ""; }
+  var norm = String(raw)
+    .replace(/[\u064B-\u0655\u0670\u0640]/g, "")
+    .replace(/[\u200B-\u200F\uFEFF]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (/أمنية|امنية|محمود صفوت/.test(norm)) {
+    window.location.replace("index.html");
+  }
+})();
+</script>
 
 <header class="ap-hero">
   <div class="ap-wrap">
