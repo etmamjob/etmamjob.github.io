@@ -1,0 +1,45 @@
+{
+  "id": "692199D845",
+  "title": "مساعد تنفيذي للرئيس التنفيذي — Executive Assistant to the CEO",
+  "company": "شركة سيارة (Syarah)",
+  "city": "الرياض",
+  "workType": "دوام حضوري · دوام كامل",
+  "officialUrl": "https://apply.workable.com/syarah/j/692199D845/",
+  "subject": "مساعد تنفيذي للرئيس التنفيذي — Syarah (الرياض)",
+  "fields": [
+    {
+      "group": "أسئلة التقديم",
+      "groupNote": "مطلوبة في بوابة سيارة (Workable)",
+      "type": "select",
+      "name": "الجنسية السعودية",
+      "label": "هل تحمل الجنسية السعودية؟",
+      "required": true,
+      "options": ["نعم", "لا"]
+    },
+    {
+      "group": "أسئلة التقديم",
+      "type": "select",
+      "name": "متى تقدر تبدأ",
+      "label": "متى تقدر تبدأ العمل؟",
+      "required": true,
+      "options": ["فورًا", "خلال أسبوعين", "خلال 30 يوم", "خلال 60 يوم", "أكثر من 60 يوم"]
+    },
+    {
+      "group": "أسئلة التقديم",
+      "type": "select",
+      "name": "مستوى الإنجليزية",
+      "label": "مستوى الإنجليزية (الوظيفة تشترط إنجليزية طليقة في الكلام والكتابة)",
+      "required": true,
+      "options": ["مبتدئ", "متوسط", "جيد", "متقدم", "طليق / لغة عمل"]
+    },
+    {
+      "group": "أسئلة التقديم",
+      "type": "text",
+      "name": "لينكدإن",
+      "label": "رابط لينكدإن (اختياري)",
+      "placeholder": "https://www.linkedin.com/in/…",
+      "required": false,
+      "wide": true
+    }
+  ]
+}
