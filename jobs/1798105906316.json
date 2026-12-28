@@ -1,0 +1,37 @@
+{
+  "id": "1798105906316",
+  "title": "أخصائي عمليات الموارد البشرية — HR Operations Associate",
+  "company": "شركة سوم (Soum)",
+  "city": "الرياض",
+  "workType": "دوام حضوري · دوام كامل",
+  "officialUrl": "https://jobs.lever.co/soum/0389193d-2f49-45d2-8c02-186911688e78",
+  "subject": "أخصائي عمليات الموارد البشرية — Soum (الرياض)",
+  "fields": [
+    {
+      "group": "أسئلة التقديم",
+      "groupNote": "مطلوبة في بوابة سوم",
+      "type": "text",
+      "name": "لينكدإن",
+      "label": "رابط ملفك على لينكدإن",
+      "placeholder": "https://www.linkedin.com/in/…",
+      "hint": "سوم ما تقبل إرسال الطلب من غير لينكدإن.",
+      "required": true,
+      "wide": true
+    },
+    {
+      "group": "أسئلة التقديم",
+      "type": "select",
+      "name": "مدة الإشعار",
+      "label": "كم مدة الإشعار في عملك الحالي (بالأيام)؟",
+      "required": true,
+      "options": ["متاح فورًا", "15 يوم", "30 يوم", "45 يوم", "60 يوم", "90 يوم", "أكثر من 90 يوم"]
+    },
+    {
+      "group": "أسئلة التقديم",
+      "type": "text",
+      "name": "الشركة الحالية",
+      "label": "الشركة الحالية (إن وجدت)",
+      "required": false
+    }
+  ]
+}
