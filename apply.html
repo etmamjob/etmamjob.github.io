@@ -679,7 +679,8 @@
   var inPay = false;
 
   function money(n) {
-    return (Number(n) % 1 === 0 ? String(Number(n)) : Number(n).toFixed(2)) + " ريال";
+    var v = (Number(n) % 1 === 0) ? String(Number(n)) : Number(n).toFixed(2);
+    return v.replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".charAt(Number(d)); }) + " ريال";
   }
 
   function paintFee() {
@@ -751,6 +752,8 @@
   }
 
   if (payBack) payBack.addEventListener("click", hidePay);
+
+  if (payBtn) payBtn.addEventListener("click", sendNow);
 
   if (receipt) {
     receipt.addEventListener("change", function () {
