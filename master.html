@@ -366,5 +366,41 @@
   });
 })();
 </script>
+<script>
+/* رابط البرنامج: master.html?program=201 — يثبّت البرنامج ويظهره في بطاقة أعلى الاستمارة */
+(function () {
+  var q;
+  try { q = new URLSearchParams(location.search); } catch (e) { return; }
+  var code = String(q.get("program") || q.get("id") || "").replace(/[^0-9]/g, "");
+  if (!code) return;
+  var form = document.getElementById("applyForm");
+  if (!form) return;
+  var sel = form.elements["برامج الماجستير المهنية المعتمدة"];
+  var idx = parseInt(code, 10) - 201;
+  if (!sel || idx < 0 || idx >= sel.options.length) return;
+  sel.selectedIndex = idx;
+  var name = sel.options[idx].text;
+
+  var card = document.createElement("div");
+  card.setAttribute("dir", "rtl");
+  card.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--brand-50,#fdf8ec);border:1px solid var(--brand-200,#e8dcc0);border-radius:12px;padding:12px 14px;margin-bottom:18px";
+  var box = document.createElement("div");
+  var b = document.createElement("b");
+  b.style.cssText = "display:block;font-size:1rem;color:var(--ink-900,#1c1c1c)";
+  b.textContent = name;
+  var m = document.createElement("span");
+  m.style.cssText = "display:block;font-size:12.5px;color:var(--text-muted,#6b6b6b);margin-top:4px";
+  m.textContent = "ماجستير مهني معتمد — التسجيل والمتابعة عبر إتمام";
+  box.appendChild(b); box.appendChild(m);
+  var tag = document.createElement("span");
+  tag.style.cssText = "background:#fff;border:1px solid var(--brand-200,#e8dcc0);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;color:var(--brand-700,#7a5a12);white-space:nowrap";
+  tag.textContent = "البرنامج المطلوب";
+  card.appendChild(box); card.appendChild(tag);
+  form.insertBefore(card, form.firstChild);
+
+  var cert = form.elements["تأهيل لشهادات إحترافية"];
+  if (cert) { cert.add(new Option("لا أرغب حالياً", "لا أرغب حالياً", true, true), 0); }
+})();
+</script>
 </body>
 </html>
