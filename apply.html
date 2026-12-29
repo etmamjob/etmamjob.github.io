@@ -107,6 +107,7 @@
   .payrow .v.ar{direction:rtl;text-align:right;font-size:.88rem}
   .copy{flex:0 0 auto;font:inherit;font-size:11px;font-weight:700;color:var(--brand-700);background:#fff;border:1px solid var(--brand-200);border-radius:999px;padding:5px 11px;cursor:pointer}
   .copy:hover{background:var(--brand-50)}
+  .payhint{font-size:11.5px;color:var(--text-muted);line-height:1.75;margin-bottom:6px}
   .paynote{display:flex;gap:8px;align-items:flex-start;background:#fffdf6;border:1px solid var(--brand-200);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:12px;color:var(--ink-700);line-height:1.85}
   .payreceipt{margin-top:16px}
   .paybtn{width:100%;margin-top:16px;font-size:1rem;padding:16px 22px}
@@ -385,7 +386,7 @@
         <!-- ===== الخطوة ٢: رسوم التقديم وصك التحويل ===== -->
         <div class="paycard" id="payStep">
           <div class="paycard__head">
-            <div class="amount"><span id="payAmount">٢٠ ريال</span></div>
+            <div class="amount"><span id="payAmount">٢٥ ريال</span></div>
             <h2>باقي خطوة واحدة: رسوم التقديم</h2>
             <p>حوّل الرسوم على أحد الحسابين تحت، وبعدها ارفع صورة صك التحويل.
               <b>طلبك ما يوصل لفريق إتمام إلا بعد رفع الصك.</b></p>
@@ -403,6 +404,12 @@
           <div class="paybox">
             <h3>ثانيًا: التحويل عبر برق (Barq)</h3>
             <div class="payrow"><span class="k">رقم التحويل</span><span class="v">0571818302</span><button type="button" class="copy" data-copy="0571818302">نسخ</button></div>
+          </div>
+
+          <div class="paybox">
+            <h3>ثالثًا: ملاحظة التحويل</h3>
+            <p class="payhint">اكتب في خانة ملاحظة أو وصف التحويل اسم الوظيفة أو الشركة، عشان نطابق تحويلك بطلبك بسرعة.</p>
+            <div class="payrow"><span class="k">الملاحظة المقترحة</span><span class="v ar" id="payMemo">اسم الوظيفة أو الشركة</span><button type="button" class="copy" data-copy="" id="copyMemo">نسخ</button></div>
           </div>
 
           <div class="paynote">
@@ -627,6 +634,9 @@
 
     if (cfg && typeof cfg.fee === "number") FEE = cfg.fee;
     paintFee();
+    var memo = (cfg && (cfg.company || cfg.title)) || "";
+    if (payMemo) payMemo.textContent = memo || "اسم الوظيفة أو الشركة";
+    if (copyMemo) copyMemo.setAttribute("data-copy", memo);
     renderJobFields(cfg.fields || []);
     btn.disabled = false;
   }
@@ -659,7 +669,7 @@
   /* ============ رسوم التقديم ============ */
   /* الرسوم بالريال. تقدر تخصصها لكل وظيفة بإضافة "fee" في jobs/<id>.json
      (مثال: "fee": 0 لإلغاء الرسوم عن وظيفة معينة). */
-  var FEE = 20;
+  var FEE = 25;
   var PAY = {
     bank: "البنك العربي الوطني (ANB)",
     beneficiary: "إبراهيم عدلي حمدان",
@@ -675,6 +685,8 @@
   var feeNote = document.getElementById("feeNote");
   var payAmount = document.getElementById("payAmount");
   var payWho = document.getElementById("payWho");
+  var payMemo = document.getElementById("payMemo");
+  var copyMemo = document.getElementById("copyMemo");
   var doneMsg = document.getElementById("doneMsg");
   var inPay = false;
 
