@@ -463,6 +463,24 @@
 (function () {
   "use strict";
 
+  /* ============ حماية من نسخة قديمة ============ */
+  /* لو المتصفح أو كاش الموقع لسه بيعرض نسخة أقدم من الصفحة، نعيد التحميل قبل أي إدخال.
+     حدّث الرقم هنا وفي build.txt مع كل تعديل على الصفحة. */
+  var BUILD_ID = "20261230-0930";
+  (function () {
+    try {
+      fetch("build.txt?x=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.text() : ""; })
+        .then(function (t) {
+          t = String(t || "").trim();
+          if (t && t !== BUILD_ID && location.search.indexOf("_v=") === -1) {
+            location.replace(location.pathname + location.search + (location.search ? "&" : "?") + "_v=" + Date.now());
+          }
+        })
+        .catch(function () {});
+    } catch (e) {}
+  })();
+
   /* ============ إعدادات عامة ============ */
   var DEFAULT_JOB = "706B49EA29";         /* الوظيفة الافتراضية لو الرابط من غير ?job= */
   var MAX_TOTAL = 9.5 * 1024 * 1024;      /* حد FormSubmit 10MB لكل إرسال */
