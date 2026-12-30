@@ -180,8 +180,8 @@
 
     <!-- ===== الاستمارة ===== -->
     <section class="ap-card ap-form-card">
+      <!-- مقصود: مفيش action على FormSubmit — أي إرسال لازم يعدي على السكربت -->
       <form id="applyForm"
-            action="https://formsubmit.co/338d8c2ac14cacc873c12091785bbd30"
             method="POST"
             enctype="multipart/form-data">
 
@@ -440,6 +440,7 @@
           <button class="btn btn--primary paybtn" type="button" id="payBtn" disabled>
             أرسل الطلب مع صك التحويل
           </button>
+          <p class="ap-fine" id="sendError" hidden style="margin-top:10px;color:#a3161c;font-weight:700">تعذر إرسال الطلب. جرب تاني بعد شوية أو كلمنا على واتساب <a href="https://wa.me/966561089688" dir="ltr">0561089688</a>.</p>
           <p class="ap-fine" style="margin-top:10px">الطلب ما يُسجَّل قبل رفع صك التحويل. أي مشكلة في التحويل؟ <a href="https://wa.me/966561089688" target="_blank" rel="noopener">كلّمنا على واتساب</a>.</p>
           <button class="payback" type="button" id="payBack">رجوع لتعديل البيانات</button>
         </div>
@@ -466,7 +467,7 @@
   /* ============ حماية من نسخة قديمة ============ */
   /* لو المتصفح أو كاش الموقع لسه بيعرض نسخة أقدم من الصفحة، نعيد التحميل قبل أي إدخال.
      حدّث الرقم هنا وفي build.txt مع كل تعديل على الصفحة. */
-  var BUILD_ID = "20261230-0930";
+  var BUILD_ID = "20261230-1148";
   (function () {
     try {
       fetch("build.txt?x=" + Date.now(), { cache: "no-store" })
@@ -814,7 +815,22 @@
     sendNow();
   });
 
+  /* مقصود: بديل الـfallback القديم — رسالة واضحة بدل ما الطلب يتبعت من غير صك */
+  function showSendError() {
+    var box = document.getElementById("sendError");
+    if (box) box.hidden = false;
+    if (payBtn) {
+      payBtn.textContent = "أرسل الطلب مع صك التحويل";
+      payBtn.disabled = !(receipt && receipt.files && receipt.files.length);
+    }
+    btn.textContent = "تسجيل";
+    btn.style.opacity = "";
+    btn.style.pointerEvents = "";
+  }
+
   function sendNow() {
+    var errBox = document.getElementById("sendError");
+    if (errBox) errBox.hidden = true;
     if (FEE > 0 && (!receipt || !receipt.files || !receipt.files.length)) {
       alert("ارفع صورة صك التحويل أول — الطلب ما يُسجَّل قبل وصول الرسوم.");
       return;
@@ -852,8 +868,9 @@
           window.location.href = "apply.html?sent=1";
         })
         .catch(function () {
-          /* لو السكربت وقع، نرجع للإرسال العادي على FormSubmit */
-          form.submit();
+          /* مقصود: الإرسال المباشر على FormSubmit اتشال خالص.
+             أي طلب ما بيعديش السكربت ما بيتبعتش، عشان ما يوصلش طلب من غير صك تحويل. */
+          showSendError();
         });
       return;
     }
@@ -907,7 +924,7 @@
       } else {
         fields["رسوم التقديم"] = "لا توجد رسوم على هذه الوظيفة";
       }
-      return { job: fJob.value, subject: fSubject.value, fields: fields, files: files };
+      return { jobId: JOB_ID, job: fJob.value, subject: fSubject.value, fields: fields, files: files };
     });
   }
 })();
